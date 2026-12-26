@@ -1,5 +1,5 @@
 /* ============================================================
-   RETRO COMPUTER LAUNCHER — AMIGA 1084S COMIC-INK NIGHT STUDIO
+   RETRO COMPUTER LAUNCHER — 3D BEDROOM DESK HYBRID CRT
    ============================================================ */
 
 .cl-stage {
@@ -8,68 +8,18 @@
   min-height: 100dvh;
   height: 100dvh;
   overflow: hidden;
-  background-color: #0b0806;
+  background-color: #110d0b;
   color: #f4efe3;
   user-select: none;
 }
 
-@media (max-width: 767px) {
-  .cl-stage {
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    min-height: 100dvh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    background-color: #0b0806;
-  }
-
-  .cl-stage::before {
-    content: '';
-    position: fixed;
-    inset: -12px;
-    z-index: 0;
-    pointer-events: none;
-    background-image: url('/images/retro-room-bg.webp');
-    background-size: cover;
-    background-position: 42% 46%;
-    filter: blur(2.5px) brightness(0.56) saturate(1.04);
-    transform: scale(1.04);
-    transition: filter 0.65s ease;
-  }
-
-  .cl-stage.is-crt-on::before {
-    filter: blur(2px) brightness(0.76) saturate(1.08);
-  }
-
-  .cl-stage::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(
-      180deg,
-      rgba(9, 7, 12, 0.56) 0%,
-      rgba(9, 7, 12, 0.22) 38%,
-      rgba(10, 7, 6, 0.34) 68%,
-      rgba(8, 5, 4, 0.78) 100%
-    );
-    transition: opacity 0.65s ease;
-  }
-
-  .cl-stage.is-crt-on::after {
-    opacity: 0.72;
-  }
-}
-
-/* Tekstur film grain halus untuk menyatukan komputer 3D & kamar retro */
+/* Tekstur film grain halus untuk menyatukan layar CRT & render 3D */
 .cl-paper-grain {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 45;
-  opacity: 0.085;
+  opacity: 0.06;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
 }
@@ -80,7 +30,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 40;
-  box-shadow: inset 0 0 110px rgba(5, 3, 2, 0.72);
+  box-shadow: inset 0 0 120px rgba(4, 3, 6, 0.74);
 }
 
 /* Wrapper scene dengan transisi zoom masuk ke CRT saat launch */
@@ -88,18 +38,26 @@
   width: 100%;
   height: 100%;
   transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease;
-  transform-origin: 50% 41%;
+  transform-origin: 50% 43%;
 }
 
 @media (max-width: 767px) {
   .cl-scene-wrap {
-    transform-origin: 50% 45%;
+    transform-origin: 50% 46%;
   }
 }
 
 .cl-scene-wrap.is-launching {
-  transform: scale(1.42);
+  transform: scale(1.52);
   opacity: 0;
+}
+
+/* Container parallax ringan di desktop */
+.cl-parallax-layer {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transition: transform 0.25s ease-out;
 }
 
 /* Animasi scanline CRT bergerak lembut */
@@ -108,7 +66,7 @@
     transform: translateY(0);
   }
   100% {
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
 }
 
@@ -120,13 +78,13 @@
 @keyframes clCrtFlicker {
   0%,
   100% {
-    opacity: 0.985;
+    opacity: 0.99;
   }
   49% {
     opacity: 1;
   }
   50% {
-    opacity: 0.945;
+    opacity: 0.955;
   }
   51% {
     opacity: 0.995;
@@ -135,15 +93,15 @@
 
 @keyframes clCrtBoot {
   0% {
-    transform: scaleY(0.012) scaleX(0.25);
-    opacity: 0.2;
+    transform: scaleY(0.012) scaleX(0.22);
+    opacity: 0.25;
   }
   35% {
     transform: scaleY(0.024) scaleX(1);
     opacity: 1;
   }
   72% {
-    transform: scaleY(1.015) scaleX(1);
+    transform: scaleY(1.012) scaleX(1);
     opacity: 1;
   }
   100% {
@@ -153,7 +111,7 @@
 }
 
 .cl-crt-screen-group {
-  transform-origin: 800px 330px;
+  transform-origin: 672px 328px;
   transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.25s ease;
 }
 
@@ -173,80 +131,105 @@
 }
 
 .cl-crt-bg-flicker {
-  animation: clCrtFlicker 3.5s infinite;
+  animation: clCrtFlicker 3.6s infinite;
 }
 
-/* Atmospheric room dimming (redup malam saat PC mati, terang hangat saat PC nyala) */
+/* Atmospheric room dimming (redup malam saat PC mati / lampu kamar dimatikan) */
 .cl-room-dimmer {
-  opacity: 0.12;
+  opacity: 0.06;
   pointer-events: none;
-  transition: opacity 0.65s ease;
+  transition: opacity 0.6s ease;
 }
 
 .cl-room-dimmer.is-dimmed {
-  opacity: 0.44;
+  opacity: 0.32;
 }
 
-/* Backlight amber hangat di belakang monitor */
-.cl-warm-backlight {
+.cl-room-dimmer.is-lamp-off {
+  opacity: 0.56;
+}
+
+/* Pendaran hangat lava lamp & lampu meja */
+@keyframes clLavaPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+.cl-lamp-glow {
   mix-blend-mode: screen;
-  opacity: 0.82;
-  transition: opacity 0.65s ease;
+  pointer-events: none;
+  animation: clLavaPulse 4.8s ease-in-out infinite;
+  transition: opacity 0.5s ease;
 }
 
-.cl-warm-backlight.is-dimmed {
-  opacity: 0.16;
+.cl-lamp-glow.is-off {
+  animation: none;
+  opacity: 0;
 }
 
-/* Pantulan cahaya layar CRT di atas meja kayu */
+/* Pantulan cahaya layar CRT ke bezel & meja kayu */
 .cl-desk-bounce {
   mix-blend-mode: screen;
-  transition: opacity 0.65s ease;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
 }
 
 /* Partikel debu dinamis mengikuti kondisi lampu/PC */
 .cl-dust-layer {
-  opacity: 0.92;
-  transition: opacity 0.65s ease;
+  opacity: 0.85;
+  transition: opacity 0.6s ease;
 }
 
 .cl-dust-layer.is-dimmed {
-  opacity: 0.35;
+  opacity: 0.25;
 }
 
-/* Interaksi tombol keyboard mekanikal */
-.cl-kb-key {
-  cursor: pointer;
-  transition: transform 0.06s ease;
-}
-
-.cl-kb-key.is-depressed,
-.cl-kb-key:active {
-  transform: translateY(2.5px);
-}
-
+/* Area klik interaktif pada hardware 3D */
 .cl-interactive-btn {
   cursor: pointer;
-  transition: filter 0.15s ease;
+  transition: filter 0.15s ease, opacity 0.15s ease;
 }
 
 .cl-interactive-btn:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.14);
 }
 
 /* Pulse halus pada tombol power saat komputer dalam keadaan mati */
 @keyframes clPowerCue {
   0%,
   100% {
-    filter: drop-shadow(0 0 3px rgba(245, 185, 66, 0.45));
+    opacity: 0.4;
+    filter: drop-shadow(0 0 3px rgba(245, 185, 66, 0.55));
   }
   50% {
-    filter: drop-shadow(0 0 11px rgba(245, 185, 66, 0.95));
+    opacity: 0.95;
+    filter: drop-shadow(0 0 9px rgba(245, 185, 66, 1));
   }
 }
 
 .cl-power-btn-cue {
   animation: clPowerCue 1.8s ease-in-out infinite;
+}
+
+/* Kedip titik dua pada jam VFD VCR */
+@keyframes clVcrColonBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.22;
+  }
+}
+
+.cl-vcr-colon {
+  animation: clVcrColonBlink 1.2s steps(1) infinite;
 }
 
 /* Booting BIOS POST & Retro 95 Splash di dalam layar CRT */
@@ -326,7 +309,7 @@
 /* LED drive berkedip saat booting / membaca program */
 @keyframes clLedBlink {
   50% {
-    opacity: 0.3;
+    opacity: 0.28;
   }
 }
 
@@ -500,11 +483,11 @@
   0%,
   100% {
     transform: translate(0, 0);
-    opacity: 0.15;
+    opacity: 0.14;
   }
   50% {
-    transform: translate(8px, -14px);
-    opacity: 0.55;
+    transform: translate(7px, -12px);
+    opacity: 0.52;
   }
 }
 
@@ -517,6 +500,8 @@
   .cl-crt-bg-flicker,
   .cl-crt-screen-group.is-booting,
   .cl-power-btn-cue,
+  .cl-vcr-colon,
+  .cl-lamp-glow,
   .cl-boot-cursor,
   .cl-crt-splash-flag,
   .cl-crt-splash-bar,
@@ -526,9 +511,9 @@
     animation: none !important;
   }
   .cl-scene-wrap,
+  .cl-parallax-layer,
   .cl-crt-screen-group,
   .cl-room-dimmer,
-  .cl-warm-backlight,
   .cl-desk-bounce,
   .cl-dust-layer {
     transition: none !important;

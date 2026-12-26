@@ -4,7 +4,7 @@ export const selectedTemplate: TemplateId = "retro";
 
 // Dinaikkan otomatis setiap kali template disimpan permanen ke kode (save-to-code).
 // Dipakai agar perangkat lain (mis. HP) ikut update tema saat deployment terbaru dimuat.
-export const templateRevision = 1798258200000;
+export const templateRevision = 1798317656851;
 
 export const profileData: ProfileData = {
   "name": "Ahmad Sobirin",

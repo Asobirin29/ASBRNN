@@ -2,10 +2,12 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import type { Project } from './types/portfolio';
 import { PortfolioDataProvider } from './context/PortfolioDataContext';
 import { NewsDataProvider } from './context/NewsDataContext';
+import { MusicProvider, useMusic } from './context/MusicContext';
 import { ProjectCaseStudyModal } from './components/projects/ProjectCaseStudyModal';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { ComputerLauncher, type LauncherProgram } from './components/launcher/ComputerLauncher';
 import { NewsJournalApp } from './components/news/NewsJournalApp';
+import { RetroMusicPlayer } from './components/music/RetroMusicPlayer';
 import { RetroTemplate } from './templates';
 
 type AppRoute =
@@ -74,7 +76,8 @@ function PortfolioSite({
   );
 }
 
-export function App() {
+function AppShell() {
+  const { isPlaying } = useMusic();
   const [route, setRoute] = useState<AppRoute>(() => parseHashRoute(window.location.hash));
   const [skipPortfolioBoot, setSkipPortfolioBoot] = useState<boolean>(false);
   const [launcherAutoPoweredOn, setLauncherAutoPoweredOn] = useState<boolean>(false);
@@ -177,34 +180,52 @@ export function App() {
     navigateHash(lastNonAdminHashRef.current || '');
   }, [navigateHash]);
 
+  const hideMusicPlayer =
+    route.view === 'admin' || (route.view === 'launcher' && !isPlaying);
+
+  return (
+    <>
+      {route.view === 'admin' && <AdminDashboard onBack={goBackFromAdmin} />}
+
+      {route.view === 'launcher' && (
+        <ComputerLauncher
+          initialPoweredOn={launcherAutoPoweredOn}
+          onSelectProgram={handleSelectProgramFromLauncher}
+        />
+      )}
+
+      {route.view === 'portfolio' && (
+        <PortfolioSite
+          skipBoot={skipPortfolioBoot}
+          onNavigateToComputer={goToComputer}
+          onNavigateToNews={goToNews}
+        />
+      )}
+
+      {route.view === 'news' && (
+        <NewsJournalApp
+          activeSlug={route.slug}
+          onSelectArticle={handleSelectArticle}
+          onNavigateToComputer={goToComputer}
+          onNavigateToPortfolio={goToPortfolio}
+        />
+      )}
+
+      <RetroMusicPlayer
+        hasBottomTaskbar={route.view === 'portfolio'}
+        hidden={hideMusicPlayer}
+      />
+    </>
+  );
+}
+
+export function App() {
   return (
     <PortfolioDataProvider>
       <NewsDataProvider>
-        {route.view === 'admin' && <AdminDashboard onBack={goBackFromAdmin} />}
-
-        {route.view === 'launcher' && (
-          <ComputerLauncher
-            initialPoweredOn={launcherAutoPoweredOn}
-            onSelectProgram={handleSelectProgramFromLauncher}
-          />
-        )}
-
-        {route.view === 'portfolio' && (
-          <PortfolioSite
-            skipBoot={skipPortfolioBoot}
-            onNavigateToComputer={goToComputer}
-            onNavigateToNews={goToNews}
-          />
-        )}
-
-        {route.view === 'news' && (
-          <NewsJournalApp
-            activeSlug={route.slug}
-            onSelectArticle={handleSelectArticle}
-            onNavigateToComputer={goToComputer}
-            onNavigateToPortfolio={goToPortfolio}
-          />
-        )}
+        <MusicProvider>
+          <AppShell />
+        </MusicProvider>
       </NewsDataProvider>
     </PortfolioDataProvider>
   );
