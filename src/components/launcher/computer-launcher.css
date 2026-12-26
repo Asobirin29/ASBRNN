@@ -15,23 +15,61 @@
 
 @media (max-width: 767px) {
   .cl-stage {
+    display: flex;
+    flex-direction: column;
     height: auto;
     min-height: 100dvh;
     overflow-y: auto;
     overflow-x: hidden;
-    background:
-      radial-gradient(ellipse 95% 45% at 50% 28%, rgba(245, 158, 66, 0.24) 0%, rgba(92, 44, 18, 0.14) 50%, #0b0806 100%),
-      #0b0806;
+    background-color: #0b0806;
+  }
+
+  .cl-stage::before {
+    content: '';
+    position: fixed;
+    inset: -12px;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('/images/retro-room-bg.webp');
+    background-size: cover;
+    background-position: 42% 46%;
+    filter: blur(2.5px) brightness(0.56) saturate(1.04);
+    transform: scale(1.04);
+    transition: filter 0.65s ease;
+  }
+
+  .cl-stage.is-crt-on::before {
+    filter: blur(2px) brightness(0.76) saturate(1.08);
+  }
+
+  .cl-stage::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(9, 7, 12, 0.56) 0%,
+      rgba(9, 7, 12, 0.22) 38%,
+      rgba(10, 7, 6, 0.34) 68%,
+      rgba(8, 5, 4, 0.78) 100%
+    );
+    transition: opacity 0.65s ease;
+  }
+
+  .cl-stage.is-crt-on::after {
+    opacity: 0.72;
   }
 }
 
-/* Tekstur kertas komik vintage halus di atas seluruh kanvas */
+/* Tekstur film grain halus untuk menyatukan komputer 3D & kamar retro */
 .cl-paper-grain {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 45;
-  opacity: 0.16;
+  opacity: 0.085;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
 }
@@ -42,7 +80,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 40;
-  box-shadow: inset 0 0 135px rgba(5, 3, 2, 0.85);
+  box-shadow: inset 0 0 110px rgba(5, 3, 2, 0.72);
 }
 
 /* Wrapper scene dengan transisi zoom masuk ke CRT saat launch */
@@ -50,7 +88,13 @@
   width: 100%;
   height: 100%;
   transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease;
-  transform-origin: 50% 37%;
+  transform-origin: 50% 41%;
+}
+
+@media (max-width: 767px) {
+  .cl-scene-wrap {
+    transform-origin: 50% 45%;
+  }
 }
 
 .cl-scene-wrap.is-launching {
@@ -132,29 +176,42 @@
   animation: clCrtFlicker 3.5s infinite;
 }
 
-/* Backlight amber hangat */
+/* Atmospheric room dimming (redup malam saat PC mati, terang hangat saat PC nyala) */
+.cl-room-dimmer {
+  opacity: 0.12;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.cl-room-dimmer.is-dimmed {
+  opacity: 0.44;
+}
+
+/* Backlight amber hangat di belakang monitor */
 .cl-warm-backlight {
-  transition: opacity 0.6s ease;
+  mix-blend-mode: screen;
+  opacity: 0.82;
+  transition: opacity 0.65s ease;
 }
 
 .cl-warm-backlight.is-dimmed {
-  opacity: 0.28;
+  opacity: 0.16;
 }
 
-/* Interaksi hover & klik buku di rak belakang */
-.cl-book-item {
-  cursor: pointer;
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-box: fill-box;
-  transform-origin: bottom center;
+/* Pantulan cahaya layar CRT di atas meja kayu */
+.cl-desk-bounce {
+  mix-blend-mode: screen;
+  transition: opacity 0.65s ease;
 }
 
-.cl-book-item:hover {
-  transform: translateY(-6px) rotate(-1deg);
+/* Partikel debu dinamis mengikuti kondisi lampu/PC */
+.cl-dust-layer {
+  opacity: 0.92;
+  transition: opacity 0.65s ease;
 }
 
-.cl-book-item.is-shifted {
-  transform: translateY(-13px) rotate(-2.5deg);
+.cl-dust-layer.is-dimmed {
+  opacity: 0.35;
 }
 
 /* Interaksi tombol keyboard mekanikal */
@@ -470,8 +527,10 @@
   }
   .cl-scene-wrap,
   .cl-crt-screen-group,
+  .cl-room-dimmer,
   .cl-warm-backlight,
-  .cl-book-item {
+  .cl-desk-bounce,
+  .cl-dust-layer {
     transition: none !important;
   }
 }
