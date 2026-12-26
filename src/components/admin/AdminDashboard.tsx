@@ -1,13 +1,16 @@
 import React, { useState, useCallback, useRef } from 'react';
 import { usePortfolioData } from '../../context/PortfolioDataContext';
+import { useNewsData } from '../../context/NewsDataContext';
 import { TemplateManager } from './TemplateManager';
+import { NewsEditor } from './NewsEditor';
 import type { ProfileData, Project, TechItem, ExperienceItem, TemplateId } from '../../types/portfolio';
+import type { NewsArticle } from '../../types/news';
 import {
   ArrowLeft, Save, RotateCcw, User, FolderOpen, Cpu, Briefcase,
   Plus, Trash2, ChevronDown, ChevronUp, X, Eye, LogOut,
   Upload, Download, Copy, Database, Search,
   Layers, HardDrive, CheckCircle2, AlertCircle, Sparkles, Image as ImageIcon,
-  Star, ChevronLeft, ChevronRight, Images, UploadCloud, Palette
+  Star, ChevronLeft, ChevronRight, Images, UploadCloud, Palette, Newspaper
 } from 'lucide-react';
 
 /* ───────── Toast Notification ───────── */
@@ -46,13 +49,14 @@ const btnSuccess = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 ro
 const btnDanger = 'inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/30 text-red-400 text-sm font-medium transition-all border border-red-500/30 cursor-pointer';
 const btnGhost = 'inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl hover:bg-[#334155] text-[#94a3b8] hover:text-white text-sm font-medium transition-all cursor-pointer';
 
-type AdminTab = 'profile' | 'projects' | 'techStack' | 'experience' | 'templates' | 'backup';
+type AdminTab = 'profile' | 'projects' | 'techStack' | 'experience' | 'news' | 'templates' | 'backup';
 
-const tabs: { id: AdminTab; label: string; icon: React.ReactNode; badgeKey?: 'projects' | 'tech' | 'exp' }[] = [
+const tabs: { id: AdminTab; label: string; icon: React.ReactNode; badgeKey?: 'projects' | 'tech' | 'exp' | 'news' }[] = [
   { id: 'profile', label: 'Profil & Kontak', icon: <User className="w-4 h-4" /> },
   { id: 'projects', label: 'Projects', icon: <FolderOpen className="w-4 h-4" />, badgeKey: 'projects' },
   { id: 'techStack', label: 'Tech Stack', icon: <Cpu className="w-4 h-4" />, badgeKey: 'tech' },
   { id: 'experience', label: 'Experience', icon: <Briefcase className="w-4 h-4" />, badgeKey: 'exp' },
+  { id: 'news', label: 'News & Notes', icon: <Newspaper className="w-4 h-4" />, badgeKey: 'news' },
   { id: 'templates', label: 'Template Desain', icon: <Palette className="w-4 h-4" /> },
   { id: 'backup', label: 'Simpan & Backup', icon: <HardDrive className="w-4 h-4" /> },
 ];
@@ -1460,6 +1464,12 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
     resetAll, importAllData, exportAllDataJson, generateTypeScriptCode,
     savePermanentToCode, uploadImage
   } = usePortfolioData();
+  const {
+    articles: newsArticles,
+    setArticles: setNewsArticles,
+    resetNews,
+    saveNewsPermanentToCode,
+  } = useNewsData();
 
   const [activeTab, setActiveTab] = useState<AdminTab>('profile');
   const { toast, show } = useToast();
@@ -1470,6 +1480,7 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const [draftProjects, setDraftProjects] = useState<Project[]>(projects);
   const [draftTech, setDraftTech] = useState<TechItem[]>(techStack);
   const [draftExperience, setDraftExperience] = useState<ExperienceItem[]>(experience);
+  const [draftNews, setDraftNews] = useState<NewsArticle[]>(newsArticles);
 
 
 
@@ -1481,19 +1492,23 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
     setProjects(draftProjects);
     setTechStack(draftTech);
     setExperience(draftExperience);
+    setNewsArticles(draftNews);
 
     try {
-      const res = await savePermanentToCode({
-        profile: draftProfile,
-        projects: draftProjects,
-        techStack: draftTech,
-        experience: draftExperience,
-        selectedTemplate: templateOverride ?? selectedTemplate,
-      });
-      if (res.success) {
-        show(res.message || 'Data berhasil disimpan permanen ke src/data/portfolioData.ts!', 'success');
+      const [portfolioRes, newsRes] = await Promise.all([
+        savePermanentToCode({
+          profile: draftProfile,
+          projects: draftProjects,
+          techStack: draftTech,
+          experience: draftExperience,
+          selectedTemplate: templateOverride ?? selectedTemplate,
+        }),
+        saveNewsPermanentToCode(draftNews),
+      ]);
+      if (portfolioRes.success && newsRes.success) {
+        show('Data Portfolio & News berhasil disimpan permanen ke file kode!', 'success');
       } else {
-        show(res.error || 'Gagal menyimpan ke file source code', 'error');
+        show(portfolioRes.error || newsRes.error || 'Gagal menyimpan ke file source code', 'error');
       }
     } catch {
       show('Gagal menghubungi server lokal', 'error');
@@ -1504,7 +1519,8 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
 
   // Handle JSON Export
   const handleExportJson = () => {
-    const jsonStr = exportAllDataJson();
+    const parsed = JSON.parse(exportAllDataJson());
+    const jsonStr = JSON.stringify({ ...parsed, newsArticles: draftNews }, null, 2);
     const blob = new Blob([jsonStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1512,7 +1528,7 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
     a.download = `portfolio_data_${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    show('File JSON cadangan berhasil diunduh!');
+    show('File JSON cadangan (Portfolio + News) berhasil diunduh!');
   };
 
   // Handle JSON Import
@@ -1523,6 +1539,10 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
     if (parsed.projects) setDraftProjects(parsed.projects);
     if (parsed.techStack) setDraftTech(parsed.techStack);
     if (parsed.experience) setDraftExperience(parsed.experience);
+    if (Array.isArray(parsed.newsArticles)) {
+      setNewsArticles(parsed.newsArticles);
+      setDraftNews(parsed.newsArticles);
+    }
   };
 
   // Handle Copy TS Code
@@ -1534,8 +1554,9 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
 
   // Handle Reset
   const handleReset = () => {
-    if (confirm('Kembalikan semua data ke template bawaan? Semua perubahan kamu akan dihapus.')) {
+    if (confirm('Kembalikan semua data (Portfolio & News) ke template bawaan? Semua perubahan kamu akan dihapus.')) {
       resetAll();
+      resetNews();
       show('Data berhasil di-reset!');
       setTimeout(() => window.location.reload(), 400);
     }
@@ -1630,7 +1651,8 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
             {tabs.map(tab => {
               const count = tab.badgeKey === 'projects' ? draftProjects.length :
                             tab.badgeKey === 'tech' ? draftTech.length :
-                            tab.badgeKey === 'exp' ? draftExperience.length : null;
+                            tab.badgeKey === 'exp' ? draftExperience.length :
+                            tab.badgeKey === 'news' ? draftNews.length : null;
               return (
                 <button
                   key={tab.id}
@@ -1682,6 +1704,10 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                 <div className="flex justify-between">
                   <span>Experience:</span>
                   <span className="text-white font-semibold">{draftExperience.length}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>News &amp; Notes:</span>
+                  <span className="text-white font-semibold">{draftNews.length}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Template:</span>
@@ -1740,6 +1766,19 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                 setExperience(draftExperience);
                 show('Experience berhasil disimpan!');
               }}
+              showToast={show}
+            />
+          )}
+
+          {activeTab === 'news' && (
+            <NewsEditor
+              data={draftNews}
+              onChange={setDraftNews}
+              onSave={() => {
+                setNewsArticles(draftNews);
+                show('Artikel News & Notes berhasil diterapkan!');
+              }}
+              onUploadImage={uploadImage}
               showToast={show}
             />
           )}

@@ -13,12 +13,13 @@ import {
   Clock,
   Zap,
   Send,
-  Globe
+  Globe,
+  Newspaper
 } from 'lucide-react';
 import type { TemplateComponentProps } from '../types';
 import type { ProjectCategory, TechLayer } from '../../types/portfolio';
 import { usePortfolioData } from '../../context/PortfolioDataContext';
-import { useLenisSmoothScroll } from '../../hooks/useLenisSmoothScroll';
+import { scrollToLenis, useLenisSmoothScroll } from '../../hooks/useLenisSmoothScroll';
 import { TechIcon } from '../common/TechIcon';
 import { GithubIcon, LinkedinIcon } from '../common/SocialIcons';
 import { prefersReducedMotion, shouldPlayIntro } from '../common/motion';
@@ -39,10 +40,15 @@ export const RetroTemplate: React.FC<TemplateComponentProps> = (props) => (
   </RetroWindowProvider>
 );
 
-const RetroDesktopView: React.FC<TemplateComponentProps> = ({ onOpenProject }) => {
+const RetroDesktopView: React.FC<TemplateComponentProps> = ({
+  onOpenProject,
+  onNavigateToComputer,
+  onNavigateToNews,
+  skipBoot = false,
+}) => {
   const { profile, projects, techStack, experience } = usePortfolioData();
   const [boot, setBoot] = useState<'full' | 'quick' | null>(() =>
-    shouldPlayIntro(RETRO_BOOT_KEY) ? 'full' : null
+    !skipBoot && shouldPlayIntro(RETRO_BOOT_KEY) ? 'full' : null
   );
   const [showShutdown, setShowShutdown] = useState(false);
   const arrangeWindows = useRetroArrange();
@@ -204,8 +210,24 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({ onOpenProject }) =
     return t.layer === techLayerFilter;
   });
 
+  // Keep #/portfolio hash intact when clicking internal section anchors (#projects, #contact, etc.)
+  const handleInternalAnchorClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const anchor = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null;
+    if (!anchor) return;
+    const href = anchor.getAttribute('href');
+    if (!href || href.startsWith('#/')) return;
+    const targetId = href.slice(1);
+    if (!targetId) return;
+    const targetEl = document.getElementById(targetId);
+    if (targetEl) {
+      e.preventDefault();
+      scrollToLenis(targetEl, { offset: -56, duration: 0.7 });
+    }
+  };
+
   return (
     <div
+      onClick={handleInternalAnchorClick}
       className={`min-h-screen bg-[#008080] text-black font-retro-interface selection:bg-[#6600ff] selection:text-white relative pb-28 overflow-x-hidden ${
         prefersReducedMotion() ? '' : 'rw-ready'
       }`}
@@ -288,10 +310,40 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({ onOpenProject }) =
           </nav>
         </div>
 
-        {/* Right System Indicators */}
-        <div className="flex items-center gap-2">
+        {/* Right System Indicators & Program Switchers */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {onNavigateToComputer && (
+            <button
+              type="button"
+              onClick={() => {
+                playRetroClick();
+                onNavigateToComputer();
+              }}
+              className="retro-key-button px-2 py-0.5 text-[11px] font-bold flex items-center gap-1 bg-[#d4d4d4] hover:bg-white cursor-pointer"
+              title="Kembali ke Meja Komputer Awal"
+            >
+              <Monitor className="w-3 h-3 text-[#000080]" />
+              <span className="hidden sm:inline">Komputer</span>
+            </button>
+          )}
+
+          {onNavigateToNews && (
+            <button
+              type="button"
+              onClick={() => {
+                playRetroClick();
+                onNavigateToNews();
+              }}
+              className="retro-key-button px-2 py-0.5 text-[11px] font-bold flex items-center gap-1 bg-[#ffff00] hover:bg-[#fff466] text-black cursor-pointer"
+              title="Buka Program News & Notes"
+            >
+              <Newspaper className="w-3 h-3 text-[#000080]" />
+              <span>News &amp; Notes</span>
+            </button>
+          )}
+
           {/* Clock Inset Well */}
-          <div className="retro-bevel-inset bg-white px-2.5 py-0.5 text-[11px] font-retro-mono font-bold flex items-center gap-1.5">
+          <div className="retro-bevel-inset bg-white px-2 sm:px-2.5 py-0.5 text-[11px] font-retro-mono font-bold hidden sm:flex items-center gap-1.5">
             <Clock className="w-3 h-3 text-[#000080]" />
             <span>{currentTime || 'JAKARTA WIB'}</span>
           </div>
@@ -1643,6 +1695,39 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({ onOpenProject }) =
                   <Monitor className="w-3.5 h-3.5" />
                   <span>Rapikan Jendela</span>
                 </button>
+                {(onNavigateToNews || onNavigateToComputer) && (
+                  <>
+                    <div className="border-t border-black/20 my-1" />
+                    {onNavigateToNews && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsStartMenuOpen(false);
+                          playRetroClick();
+                          onNavigateToNews();
+                        }}
+                        className="px-3 py-1.5 hover:bg-[#000080] hover:text-white flex items-center gap-2 text-left font-bold"
+                      >
+                        <Newspaper className="w-3.5 h-3.5" />
+                        <span>Buka News &amp; Notes</span>
+                      </button>
+                    )}
+                    {onNavigateToComputer && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsStartMenuOpen(false);
+                          playRetroClick();
+                          onNavigateToComputer();
+                        }}
+                        className="px-3 py-1.5 hover:bg-[#000080] hover:text-white flex items-center gap-2 text-left"
+                      >
+                        <Monitor className="w-3.5 h-3.5" />
+                        <span>Kembali ke Komputer</span>
+                      </button>
+                    )}
+                  </>
+                )}
                 <div className="border-t border-black/20 my-1" />
                 <button
                   type="button"

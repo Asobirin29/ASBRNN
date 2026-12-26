@@ -18,7 +18,6 @@ import {
 import type { Project } from '../../types/portfolio';
 import { ProjectPreviewPlaceholder } from './ProjectPreviewPlaceholder';
 import { stopLenisScroll, startLenisScroll } from '../../hooks/useLenisSmoothScroll';
-import { usePortfolioData } from '../../context/PortfolioDataContext';
 import { getCaseStudyTheme } from './caseStudyThemes';
 
 interface ProjectCaseStudyModalProps {
@@ -32,8 +31,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
   isOpen,
   onClose
 }) => {
-  const { selectedTemplate } = usePortfolioData();
-  const t = getCaseStudyTheme(selectedTemplate);
+  const t = getCaseStudyTheme();
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -214,15 +212,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                 return (
                   <div
                     key={idx}
-                    className={`p-2 sm:p-3.5 border-2 text-center flex flex-col justify-center ${t.metricBg[metricIdx]} ${
-                      selectedTemplate === 'ocean'
-                        ? 'rounded-xl sm:rounded-2xl border-[#0f172a] shadow-[2px_2px_0px_#0f172a] sm:shadow-[3px_3px_0px_#0f172a]'
-                        : selectedTemplate === 'modern'
-                        ? 'rounded-none border-[#000000] shadow-[2px_2px_0px_#000000] sm:shadow-[3px_3px_0px_#000000]'
-                        : selectedTemplate === 'retro'
-                        ? 'rounded-none retro-bevel-inset'
-                        : 'rounded-none border-[#255325]'
-                    }`}
+                    className={`p-2 sm:p-3.5 border-2 text-center flex flex-col justify-center rounded-none retro-bevel-inset ${t.metricBg[metricIdx]}`}
                   >
                     <div className={`text-[9px] sm:text-[10px] font-bold uppercase leading-tight ${t.metricLabel[metricIdx]}`}>
                       {m.label}

@@ -18,7 +18,7 @@ const STORAGE_KEYS = {
   templateRev: 'portfolio_template_rev',
 } as const;
 
-const VALID_TEMPLATES: TemplateId[] = ['ocean', 'modern', 'retro', 'cyber'];
+const VALID_TEMPLATES: TemplateId[] = ['retro'];
 
 /**
  * Sinkronisasi deployment terbaru ke localStorage perangkat.
@@ -32,7 +32,7 @@ const VALID_TEMPLATES: TemplateId[] = ['ocean', 'modern', 'retro', 'cyber'];
 function initSyncStorage(): boolean {
   const fallback = (VALID_TEMPLATES.includes(defaultTemplate as TemplateId)
     ? defaultTemplate
-    : 'ocean') as TemplateId;
+    : 'retro') as TemplateId;
   try {
     const storedRev = Number(localStorage.getItem(STORAGE_KEYS.templateRev) || '0');
     if (!Number.isFinite(storedRev) || deployedTemplateRevision > storedRev) {
@@ -56,7 +56,7 @@ initSyncStorage();
 function resolveInitialTemplate(): TemplateId {
   const fallback = (VALID_TEMPLATES.includes(defaultTemplate as TemplateId)
     ? defaultTemplate
-    : 'ocean') as TemplateId;
+    : 'retro') as TemplateId;
   try {
     const rawTemplate = localStorage.getItem(STORAGE_KEYS.template);
     if (rawTemplate) {
@@ -178,7 +178,7 @@ export const PortfolioDataProvider: React.FC<{ children: React.ReactNode }> = ({
   }, []);
 
   const resetAll = useCallback(() => {
-    _setSelectedTemplate(defaultTemplate || 'ocean');
+    _setSelectedTemplate(defaultTemplate || 'retro');
     _setProfile(defaultProfile);
     _setProjects(defaultProjects);
     _setTechStack(defaultTech);

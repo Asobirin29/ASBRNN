@@ -6,7 +6,7 @@ export interface TemplateDefinition {
   tagline: string;
   description: string;
   badge: string;
-  category: 'Interactive' | 'Minimalist' | 'Terminal' | 'Retro';
+  category: 'Retro';
   accentColor: string;
   previewGradient: string;
   styleTags: string[];
@@ -16,5 +16,8 @@ export interface TemplateDefinition {
 
 export interface TemplateComponentProps {
   onOpenProject: (project: Project) => void;
+  onNavigateToComputer?: () => void;
+  onNavigateToNews?: () => void;
+  skipBoot?: boolean;
 }
 

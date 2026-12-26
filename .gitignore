@@ -35,3 +35,6 @@ skills-lock.json
 
 # Performance backups
 backups_perf/
+
+# Local project backup
+backup/
