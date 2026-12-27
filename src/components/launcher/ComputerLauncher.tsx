@@ -12,6 +12,7 @@ import {
   playClick,
   playDiskClick,
   playDiskLoad,
+  playMechanicalKeyClick,
   playPowerOnHum,
   playShutdownChime,
   playStartupChime,
@@ -164,6 +165,11 @@ export const ComputerLauncher: React.FC<ComputerLauncherProps> = ({
   const [startMenuOpen, setStartMenuOpen] = useState<boolean>(false);
   const [muted, setMuted] = useState<boolean>(() => isSoundMuted());
   const [roomLampOn, setRoomLampOn] = useState<boolean>(true);
+  const [kbdPressed, setKbdPressed] = useState<boolean>(false);
+  const [kbdPresses, setKbdPresses] = useState<Array<{ id: number; x: number; y: number }>>([]);
+  const kbdPressIdRef = useRef<number>(0);
+  const kbdReleaseTimerRef = useRef<number | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
   const [clockParts, setClockParts] = useState<{
     hh: string;
     mm: string;
@@ -422,15 +428,49 @@ export const ComputerLauncher: React.FC<ComputerLauncherProps> = ({
     setRoomLampOn((prev) => !prev);
   };
 
-  const handleDeskKeyboardClick = () => {
-    playClick();
-    if (launching) return;
-    if (powerState === 'off') {
-      powerOnComputer();
-    } else if (powerState === 'booting') {
-      finishBoot();
+  const handleDeskKeyboardDown = (e: React.PointerEvent<SVGGElement>) => {
+    playMechanicalKeyClick();
+
+    setKbdPressed(true);
+    if (kbdReleaseTimerRef.current !== null) {
+      window.clearTimeout(kbdReleaseTimerRef.current);
+    }
+    kbdReleaseTimerRef.current = window.setTimeout(() => {
+      setKbdPressed(false);
+    }, 115);
+
+    const svgEl = svgRef.current;
+    if (svgEl) {
+      const ctm = svgEl.getScreenCTM();
+      if (ctm) {
+        const pt = svgEl.createSVGPoint();
+        pt.x = e.clientX;
+        pt.y = e.clientY;
+        const svgPt = pt.matrixTransform(ctm.inverse());
+        const id = ++kbdPressIdRef.current;
+        setKbdPresses((prev) => [...prev.slice(-5), { id, x: svgPt.x, y: svgPt.y }]);
+        window.setTimeout(() => {
+          setKbdPresses((prev) => prev.filter((item) => item.id !== id));
+        }, 240);
+      }
     }
   };
+
+  const handleDeskKeyboardUp = () => {
+    if (kbdReleaseTimerRef.current !== null) {
+      window.clearTimeout(kbdReleaseTimerRef.current);
+      kbdReleaseTimerRef.current = null;
+    }
+    setKbdPressed(false);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (kbdReleaseTimerRef.current !== null) {
+        window.clearTimeout(kbdReleaseTimerRef.current);
+      }
+    };
+  }, []);
 
   return (
     <div className={`cl-stage ${isCrtOn ? 'is-crt-on' : ''} ${roomLampOn ? '' : 'is-lamp-off'}`}>
@@ -507,6 +547,7 @@ export const ComputerLauncher: React.FC<ComputerLauncherProps> = ({
           style={!isMobileViewport && !prefersReducedMotion() ? { transform: 'scale(1.03)' } : undefined}
         >
           <svg
+            ref={svgRef}
             id="sceneSvg"
             viewBox={isMobileViewport ? '432 -90 480 936' : '0 0 1344 756'}
             preserveAspectRatio="xMidYMid slice"
@@ -523,6 +564,11 @@ export const ComputerLauncher: React.FC<ComputerLauncherProps> = ({
               {/* Clip Path Lengkung Kaca CRT Kalibrasi 1:1 dengan Render 3D */}
               <clipPath id="crt3dScreenClip">
                 <path d={CRT_GLASS_PATH} />
+              </clipPath>
+
+              {/* Clip Path Area Keyboard Mekanikal 3D untuk animasi tekan halus */}
+              <clipPath id="deskKeyboardClip">
+                <polygon points="365,612 978,612 1012,742 332,742" />
               </clipPath>
 
               {/* Vignette Tepi Kaca Tabung CRT agar Terlihat Masuk ke Dalam Bezel */}
@@ -607,6 +653,28 @@ export const ComputerLauncher: React.FC<ComputerLauncherProps> = ({
               height="756"
               preserveAspectRatio="none"
             />
+
+            {/* Layer animasi tekan halus keyboard asli (menyatu dengan pencahayaan kamar) */}
+            <g
+              clipPath="url(#deskKeyboardClip)"
+              className={`cl-kbd-chassis ${kbdPressed ? 'is-pressed' : ''}`}
+              pointerEvents="none"
+            >
+              <image
+                href="/images/retro-desk-3d.jpg"
+                x="0"
+                y="0"
+                width="1344"
+                height="756"
+                preserveAspectRatio="none"
+              />
+              <polygon
+                points="365,612 978,612 1012,742 332,742"
+                fill="#0a0705"
+                fillOpacity={kbdPressed ? 0.14 : 0}
+                style={{ transition: 'fill-opacity 0.08s ease' }}
+              />
+            </g>
 
             {isMobileViewport && (
               <>
@@ -1365,41 +1433,71 @@ export const ComputerLauncher: React.FC<ComputerLauncherProps> = ({
             {/* 5. INTERACTIVE DESK HOTSPOTS (WALL SWITCH & KEYBOARD)   */}
             {/* ======================================================= */}
             {!isMobileViewport && (
-              <>
-                {/* Sakelar Lampu Dinding Kiri */}
-                <g
-                  role="button"
-                  tabIndex={0}
-                  aria-label={roomLampOn ? 'Redupkan lampu kamar' : 'Nyalakan lampu kamar'}
-                  className="cl-interactive-btn"
-                  onClick={toggleRoomLamp}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      toggleRoomLamp();
-                    }
-                  }}
-                >
-                  <title>{roomLampOn ? 'Klik untuk redupkan lampu kamar' : 'Klik untuk nyalakan lampu kamar'}</title>
-                  <rect x="92" y="194" width="62" height="92" rx="4" fill="transparent" />
-                </g>
+              /* Sakelar Lampu Dinding Kiri */
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={roomLampOn ? 'Redupkan lampu kamar' : 'Nyalakan lampu kamar'}
+                className="cl-interactive-btn"
+                onClick={toggleRoomLamp}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleRoomLamp();
+                  }
+                }}
+              >
+                <title>{roomLampOn ? 'Klik untuk redupkan lampu kamar' : 'Klik untuk nyalakan lampu kamar'}</title>
+                <rect x="92" y="194" width="62" height="92" rx="4" fill="transparent" />
+              </g>
+            )}
 
-                {/* Area Keyboard Mekanikal 3D (Klik untuk bunyi clack / nyalakan / lewati boot) */}
-                <g
-                  role="button"
-                  tabIndex={-1}
-                  aria-label="Keyboard retro mekanikal"
-                  className="cl-interactive-btn"
-                  onClick={handleDeskKeyboardClick}
-                >
-                  <title>Keyboard retro mekanikal (gunakan panah & Enter untuk navigasi)</title>
-                  <polygon
-                    points="380,590 965,590 1002,704 345,704"
-                    fill="transparent"
+            {/* Area Keyboard Mekanikal 3D Asli (Klik hanya untuk suara mekanikal & efek tekan, tanpa fungsi lain) */}
+            <g
+              role="button"
+              tabIndex={-1}
+              aria-label="Keyboard retro mekanikal"
+              className="cl-interactive-btn"
+              onPointerDown={handleDeskKeyboardDown}
+              onPointerUp={handleDeskKeyboardUp}
+              onPointerLeave={handleDeskKeyboardUp}
+            >
+              <title>Klik keyboard mekanikal</title>
+
+              {/* Efek tombol lokal tertekan & riak taktil di titik klik */}
+              {kbdPresses.map((press) => (
+                <g key={press.id} pointerEvents="none">
+                  <rect
+                    x={press.x - 13}
+                    y={press.y - 9}
+                    width="26"
+                    height="18"
+                    rx="3"
+                    fill="#140d08"
+                    fillOpacity="0.46"
+                    stroke="#f5d5a3"
+                    strokeOpacity="0.5"
+                    strokeWidth="1"
+                    className="cl-kbd-key-flash"
+                  />
+                  <ellipse
+                    cx={press.x}
+                    cy={press.y}
+                    rx="14"
+                    ry="10"
+                    fill="none"
+                    stroke="#ffe2b0"
+                    strokeWidth="1.4"
+                    className="cl-kbd-tap-ring"
                   />
                 </g>
-              </>
-            )}
+              ))}
+
+              <polygon
+                points="365,612 978,612 1012,742 332,742"
+                fill="transparent"
+              />
+            </g>
 
             {/* ======================================================= */}
             {/* 6. PARTIKEL DEBU HALUS MELAYANG DI CAHAYA LAMPU         */}

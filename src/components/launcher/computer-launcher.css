@@ -199,6 +199,54 @@
   filter: brightness(1.14);
 }
 
+/* Animasi tekan taktil keyboard mekanikal 3D asli */
+.cl-kbd-chassis {
+  transform: translateY(0);
+  transition: transform 0.065s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cl-kbd-chassis.is-pressed {
+  transform: translateY(2.4px);
+}
+
+@keyframes clKbdKeyFlash {
+  0% {
+    opacity: 0.95;
+    transform: translateY(2.5px) scale(0.92);
+  }
+  55% {
+    opacity: 0.68;
+    transform: translateY(1px) scale(0.97);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cl-kbd-key-flash {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: clKbdKeyFlash 0.22s ease-out forwards;
+}
+
+@keyframes clKbdTapRing {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+.cl-kbd-tap-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: clKbdTapRing 0.24s ease-out forwards;
+}
+
 /* Pulse halus pada tombol power saat komputer dalam keadaan mati */
 @keyframes clPowerCue {
   0%,

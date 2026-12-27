@@ -2,7 +2,7 @@ import type { NewsArticle } from '../types/news';
 
 // Dinaikkan otomatis setiap kali artikel disimpan permanen ke kode (save-to-code).
 // Dipakai agar perangkat lain ikut sinkron dengan artikel terbaru saat deployment dimuat.
-export const newsRevision = 1798317656862;
+export const newsRevision = 1798369505402;
 
 export const newsArticlesData: NewsArticle[] = [
   {

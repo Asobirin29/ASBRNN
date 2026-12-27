@@ -4,7 +4,7 @@ export const selectedTemplate: TemplateId = "retro";
 
 // Dinaikkan otomatis setiap kali template disimpan permanen ke kode (save-to-code).
 // Dipakai agar perangkat lain (mis. HP) ikut update tema saat deployment terbaru dimuat.
-export const templateRevision = 1798317656851;
+export const templateRevision = 1798369505370;
 
 export const profileData: ProfileData = {
   "name": "Ahmad Sobirin",
@@ -13,18 +13,22 @@ export const profileData: ProfileData = {
   "status": "Available for Engineering Roles & Projects",
   "bio": "Developer yang berfokus pada pembangunan platform web modern, aplikasi mobile, dan arsitektur sistem yang skalabel, efisien, dan andal.",
   "experienceStart": "Active Developer",
-  "avatarUrl": "/avatar.svg",
+  "avatarUrl": "/uploads/1798368558643-my-photo.source2.png",
   "interests": [
     "Web Architecture",
     "Mobile Systems",
     "Linux Ecosystem",
     "Software Reliability",
-    "Reactive Interfaces"
+    "Reactive Interfaces",
+    "AI",
+    "automation",
+    "UI/UX",
+    "cyber security"
   ],
   "contact": {
     "email": "ahmedsobirin950@gmail.com",
     "github": "https://github.com/Asobirin29",
-    "linkedin": "https://linkedin.com",
+    "linkedin": "https://www.linkedin.com/in/ahmad-sobirin-876956269/",
     "location": "Indonesia"
   }
 };
@@ -311,169 +315,6 @@ export const techStackData: TechItem[] = [
 ];
 
 export const projectsData: Project[] = [
-  {
-    "id": "kalorin-ai",
-    "title": "kalorinAi",
-    "subtitle": "Platform Web Nutrisi & Tracking Kalori Berbasis Computer Vision AI",
-    "category": "fullstack",
-    "summary": "Platform pelacak nutrisi cerdas dengan pengenalan citra piring makanan berbasis AI untuk menghitung kalori, makronutrien, serta rekomendasi harian.",
-    "description": "Capstone Project Dicoding CodingCamp 2026 Powered by DBS Foundation yang dikembangkan bersama tim 6 orang (2 Data Analyst, 2 AI Engineer, 2 Fullstack). Fitur mencakup kalkulator BMI, tracking asupan harian, streak, insight AI, dan rekomendasi menu adaptif.",
-    "architecture": [
-      "Client web modern menggunakan React, Vite, dan Tailwind CSS v4",
-      "Database dan layer data menggunakan Supabase dan Prisma ORM",
-      "Sistem otentikasi aman menggunakan Firebase Auth",
-      "Pipeline computer vision TensorFlow/Keras di backend Python untuk mendeteksi porsi dan nilai gizi (kalori, protein, lemak, karbohidrat)",
-      "Mesin rekomendasi harian adaptif berdasarkan target kalori pengguna"
-    ],
-    "stack": [
-      "React",
-      "Vite",
-      "Tailwind CSS v4",
-      "TypeScript",
-      "Supabase",
-      "Prisma ORM",
-      "Firebase Auth",
-      "TensorFlow",
-      "Python"
-    ],
-    "highlights": [
-      "Capstone Project Dicoding CodingCamp 2026 Powered by DBS Foundation",
-      "Deteksi citra makanan otomatis untuk kalkulasi makronutrien instan",
-      "Sistem insight harian dan rekomendasi personal berbasis AI"
-    ],
-    "challenges": "Menggarap seluruh arsitektur web dan integrasi API secara mandiri di tengah jadwal padat antara perkuliahan semester aktif dan bootcamp.",
-    "role": "Lead Web Full-Stack Developer",
-    "githubUrl": "https://github.com/ryhndastra/kalorin-ai",
-    "demoUrl": "https://kalorin-ai.vercel.app",
-    "imageUrl": "/projects/kalorinLogo.png",
-    "imageFit": "contain",
-    "featured": true,
-    "metrics": [
-      {
-        "label": "Capstone Team",
-        "value": "6 Engineers"
-      },
-      {
-        "label": "AI Inference",
-        "value": "TensorFlow CNN"
-      },
-      {
-        "label": "Web Platform",
-        "value": "React & Vite"
-      }
-    ],
-    "images": [
-      "/projects/kalorinLogo.png",
-      "/projects/CibendaMart.png"
-    ]
-  },
-  {
-    "id": "villanakey",
-    "title": "villaNaKey",
-    "subtitle": "Aplikasi Mobile Booking & Manajemen Reservasi Villa Keluarga",
-    "category": "mobile",
-    "summary": "Aplikasi mobile booking khusus untuk mendukung operasional bisnis hospitality villa pribadi keluarga dengan sinkronisasi kalender real-time tanpa risiko double-booking.",
-    "description": "Dikembangkan sebagai proyek akhir kampus untuk mendigitalisasi pemesanan villa keluarga, mengeliminasi risiko double-booking, dan mempermudah pengecekan jadwal reservasi bagi pengelola dan tamu secara instan.",
-    "architecture": [
-      "Aplikasi mobile multi-platform dibangun dengan Flutter dan Dart SDK",
-      "Firebase Authentication untuk otentikasi aman pengelola dan tamu",
-      "Cloud Firestore NoSQL real-time database untuk sinkronisasi instan jadwal reservasi",
-      "Komponen custom calendar interaktif dengan highlight tanggal booking aktif"
-    ],
-    "stack": [
-      "Flutter",
-      "Dart",
-      "Firebase Auth",
-      "Cloud Firestore",
-      "Mobile Architecture"
-    ],
-    "highlights": [
-      "Digunakan langsung pada operasional villa pribadi keluarga",
-      "Sinkronisasi status booking instan tanpa latency",
-      "Kalender interaktif visual untuk kemudahan reservasi tanggal"
-    ],
-    "challenges": "Proyek aplikasi mobile pertama; mempelajari Flutter dan reaktif state management dari nol bersama kelompok di bawah tenggat waktu akademik yang ketat.",
-    "role": "Mobile Developer & Technical Lead",
-    "githubUrl": "https://github.com/ryhndastra/villanakey",
-    "isMobileApp": true,
-    "demoStatusLabel": "Aplikasi Mobile Native (Demo/APK on request)",
-    "imageUrl": "/projects/villa.png",
-    "imageFit": "contain",
-    "featured": true,
-    "metrics": [
-      {
-        "label": "Mobile Engine",
-        "value": "Flutter & Dart"
-      },
-      {
-        "label": "Database Sync",
-        "value": "Real-Time NoSQL"
-      },
-      {
-        "label": "State & Cloud",
-        "value": "Firebase Suite"
-      }
-    ],
-    "images": [
-      "/projects/villa.png"
-    ]
-  },
-  {
-    "id": "cimart",
-    "title": "CibendaMart",
-    "subtitle": "Platform E-Commerce & Marketplace Komoditas Warga Desa Berbasis Web",
-    "category": "fullstack",
-    "summary": "Platform e-commerce terintegrasi untuk mendigitalisasi dan memasarkan produk UMKM serta hasil bumi warga Desa Cibenda, lengkap dengan payment gateway Midtrans dan tracking pesanan.",
-    "description": "Inisiatif MBKM / KKN Tematik resmi dari kampus yang menjadi Capstone Project untuk digitalisasi komoditas ekonomi warga Desa Cibenda, Pangandaran. Dikerjakan secara mandiri dari perancangan arsitektur sistem, integrasi payment gateway Midtrans Snap, WebSockets untuk status pesanan live, geolokasi pengiriman dengan Leaflet, notifikasi Firebase Cloud Messaging, hingga deployment produksi dengan Docker.",
-    "architecture": [
-      "Frontend monolitik reaktif menggunakan Laravel Inertia.js dengan React dan Tailwind CSS",
-      "Backend modular MVC Laravel dengan MySQL transactional database",
-      "Payment gateway integration menggunakan Midtrans Snap SDK dan Webhook verifikasi signature",
-      "Real-time order state updates via WebSockets dan Leaflet maps untuk visualisasi radius pengantaran"
-    ],
-    "stack": [
-      "Laravel",
-      "Inertia.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "MySQL",
-      "Midtrans",
-      "Docker",
-      "WebSockets"
-    ],
-    "highlights": [
-      "Mandat resmi pimpinan kampus & perangkat Desa Cibenda untuk digitalisasi UMKM lokal",
-      "Arsitektur pembayaran otomatis dengan integrasi Midtrans Snap & webhook ACID",
-      "Peta interaktif Leaflet untuk pemetaan rute kurir dan titik antar desa"
-    ],
-    "challenges": "Mengintegrasikan sistem pembayaran online pada lingkungan masyarakat desa yang heterogen, memastikan webhook callback Midtrans tahan gangguan jaringan (idempoten), dan menyediakan antarmuka checkout yang sangat intuitif bagi pengguna pemula.",
-    "role": "Full-Stack Developer & Lead Architect",
-    "githubUrl": "https://github.com/Asobirin29/CibendaMart",
-    "isPrivateRepo": true,
-    "privateRepoReason": "Repositori kepemilikan inisiatif kelembagaan desa & kampus",
-    "imageUrl": "/projects/CibendaMart.png",
-    "imageFit": "cover",
-    "featured": false,
-    "metrics": [
-      {
-        "label": "Model",
-        "value": "B2C Hyperlocal"
-      },
-      {
-        "label": "Payment Flow",
-        "value": "Midtrans Snap"
-      },
-      {
-        "label": "Architecture",
-        "value": "Inertia + React"
-      }
-    ],
-    "images": [
-      "/projects/CibendaMart.png",
-      "/projects/kalorinLogo.png"
-    ]
-  },
   {
     "id": "logisslot",
     "title": "LogisSlot",
@@ -1695,60 +1536,6 @@ export const projectsData: Project[] = [
       "/projects/asbrnn-modern.png",
       "/projects/asbrnn-admin.png"
     ]
-  },
-  {
-    "id": "asobirin29-agent",
-    "title": "Asobirin29 Hub",
-    "subtitle": "Developer Profile Console, Terminal Visuals & Automation Workflows",
-    "category": "fullstack",
-    "summary": "Ekosistem otomatisasi profil developer: generator konsol agen SVG dinamis, animasi terminal interaktif, dan pipeline sinkronisasi GitHub otomatis.",
-    "description": "Infrastruktur profil rekayasa perangkat lunak dan otomasi alur kerja GitHub milik Ahmad Sobirin. Mengintegrasikan generator aset visual berbasis Python dan Node.js untuk menghasilkan kartu metrik terminal, konsol agen SVG dinamis adaptif (dark/light theme), pelacak kontribusi kode, serta skrip otomatisasi pipeline CI/CD yang memperbarui statistik repositori secara berkala.",
-    "architecture": [
-      "Generator visual berbasis skrip Node.js dan Python untuk merender grafik SVG dinamis",
-      "GitHub Actions workflow untuk build otomatis dan deployment aset profil",
-      "Desain antarmuka terminal bergaya retro cyberpunk dengan tipografi monospaced",
-      "Konfigurasi modular profile.config.json sebagai sumber data deklaratif",
-      "Integrasi status commit GitHub API dan badges metrik performa kode"
-    ],
-    "stack": [
-      "Node.js",
-      "Python",
-      "SVG Vector Engine",
-      "GitHub Actions",
-      "Bash Scripting",
-      "Markdown"
-    ],
-    "highlights": [
-      "Aset konsol agen SVG adaptif yang otomatis menyesuaikan tema browser terang/gelap",
-      "Otomasi regenerasi visual metrik tanpa perlu pengeditan manual setiap ada rilis baru",
-      "Representasi identitas teknis yang kuat di mata komunitas open-source global"
-    ],
-    "challenges": "Membuat rendering SVG vektor yang kompatibel secara sempurna di berbagai klien web GitHub tanpa bergantung pada script eksternal yang dibatasi CSP.",
-    "role": "Automation Engineer & Creator",
-    "githubUrl": "https://github.com/Asobirin29/Asobirin29",
-    "isPrivateRepo": false,
-    "imageUrl": "/projects/asobirin-console.png",
-    "imageFit": "contain",
-    "featured": false,
-    "metrics": [
-      {
-        "label": "Visuals",
-        "value": "Adaptive SVG Vector"
-      },
-      {
-        "label": "CI/CD",
-        "value": "GitHub Actions Auto"
-      },
-      {
-        "label": "Ecosystem",
-        "value": "Open-Source Profile"
-      }
-    ],
-    "images": [
-      "/projects/asobirin-console.png",
-      "/projects/asobirin-terminal.png",
-      "/projects/asobirin-profile.png"
-    ]
   }
 ];
 
@@ -1777,12 +1564,12 @@ export const experienceData: ExperienceItem[] = [
   },
   {
     "id": "exp-dicoding-dbs",
-    "period": "Feb 2026 - Jul 2026",
-    "role": "Fullstack Developer (Learning Path)",
-    "organization": "Dicoding CodingCamp 2026 Powered by DBS Foundation",
-    "badge": "Intensive Bootcamp",
-    "category": "bootcamp",
-    "description": "Program beasiswa pelatihan intensif Fullstack Developer dari Dicoding dan DBS Foundation. Membangun arsitektur frontend web modern (React & Vite), integrasi API backend type-safe, otentikasi data, dan berkolaborasi dalam Capstone Project kalorinAI.",
+    "period": "2025 - Juni 2026",
+    "role": "Penyajian data dan Informasi IT",
+    "organization": "Balai Besar Standarisasi Dan Pelayanan Jasa Industri Selulosa",
+    "badge": "Contract",
+    "category": "project",
+    "description": "Pekerjaan pertama after fresh graduate disini berkesempatan untuk terjun langsung untuk secara nyata mengolah data di kantor jadi barisan code yang memudahkan kebutuhan kantor ",
     "highlights": [
       "Lulusan Jalur Fullstack Developer",
       "Integrasi REST API, State Management & Cloud DB",
@@ -1800,12 +1587,12 @@ export const experienceData: ExperienceItem[] = [
   },
   {
     "id": "exp-cimart-mbkm",
-    "period": "Jul 2026 - Sekarang",
+    "period": "maret 2026 - Sekarang",
     "role": "Full-Stack Developer",
-    "organization": "Inisiatif MBKM / KKN Tematik & Capstone Kampus Desa Cibenda",
-    "badge": "MBKM / Capstone Kampus",
+    "organization": "NXTG",
+    "badge": "Freelance ",
     "category": "project",
-    "description": "Inisiatif MBKM / KKN Tematik resmi dari kampus yang menjadi Capstone Project untuk digitalisasi komoditas ekonomi warga Desa Cibenda, Pangandaran. Dikerjakan secara mandiri dari perancangan arsitektur sistem, integrasi payment gateway Midtrans, notifikasi FCM, hingga deployment produksi.",
+    "description": "melakukan berbagai pekerjaan berbasis project web,aplikasi dan data analis ",
     "highlights": [
       "Mandat Resmi Pimpinan Kampus & Perangkat Desa",
       "Development Arsitektur End-to-End",
@@ -1820,30 +1607,6 @@ export const experienceData: ExperienceItem[] = [
       "WebSockets",
       "Midtrans",
       "Leaflet"
-    ]
-  },
-  {
-    "id": "exp-rework-cybersecurity",
-    "period": "Agu 2026 - Des 2026",
-    "role": "Cyber Security Trainee (Red Team Focus)",
-    "organization": "Cyber Security Bootcamp by Rework Academy",
-    "badge": "Cyber Security Bootcamp",
-    "category": "security",
-    "description": "Pelatihan intensif keamanan siber komprehensif mulai dari fundamental cybersecurity, vulnerability assessment, web application penetration testing (OWASP Top 10), network penetration testing, bug bounty hunting, hingga penyusunan security reporting profesional. Fokus mendalam pada Red Team (Offensive Security) dengan pemahaman komplementer Blue Team (Defensive) dan Purple Team.",
-    "highlights": [
-      "Web Application & Network Penetration Testing",
-      "Metodologi Bug Bounty & Eksploitasi OWASP Top 10",
-      "Vulnerability Assessment & Security Reporting",
-      "Fokus Offensive Red Team dengan Pemahaman Blue/Purple Team"
-    ],
-    "tech": [
-      "Web App Pentesting",
-      "Network Security",
-      "OWASP Top 10",
-      "Bug Bounty",
-      "Red Teaming",
-      "Linux Security",
-      "Security Reporting"
     ]
   }
 ];

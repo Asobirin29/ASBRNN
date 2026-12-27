@@ -15,15 +15,15 @@ export interface MusicTrackConfig {
 }
 
 export const DEFAULT_MUSIC_TRACK: MusicTrackConfig = {
-  title: 'Get You',
-  artist: 'Daniel Caesar ft. Kali Uchis',
-  audioSrc: '/music/get-you.mp3',
+  title: 'Steelo',
+  artist: '702 ft. Missy Elliott',
+  audioSrc: '/music/702-steelo.mp3',
   quotes: [
-    "Who would've thought I'd get you?",
-    'Every time I look into your eyes I see it...',
-    "You're my water when I'm stuck in the desert.",
-    "You're the sunshine on my life.",
-    'Through drought and famine, natural disasters...',
+    'Classic 1996 90s R&B groove on deck...',
+    'Late-night CRT glow and 90s cassette tapes.',
+    'Step into the rhythm, feel the Steelo vibe...',
+    'Smooth beats straight from the retro VCR deck.',
+    'Pure 90s nostalgia spinning in the background.',
   ],
 };
 
