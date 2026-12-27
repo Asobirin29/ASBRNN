@@ -228,9 +228,8 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
   return (
     <div
       onClick={handleInternalAnchorClick}
-      className={`min-h-screen bg-[#008080] text-black font-retro-interface selection:bg-[#6600ff] selection:text-white relative pb-28 overflow-x-hidden ${
-        prefersReducedMotion() ? '' : 'rw-ready'
-      }`}
+      className={`min-h-screen bg-[#008080] text-black font-retro-interface selection:bg-[#6600ff] selection:text-white relative pb-28 overflow-x-hidden ${prefersReducedMotion() ? '' : 'rw-ready'
+        }`}
     >
       {boot && <RetroBootScreen name={profile.name} quick={boot === 'quick'} onDone={() => setBoot(null)} />}
       {showShutdown && (
@@ -356,7 +355,7 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
         {/* ================= 1. OPENING SECTION: TWELVE-COLUMN GRID ================= */}
         {/* Broad Yellow Launch Window (cols 1-7/8) + Compact Monitor Facts Panel (cols 8/9-12) */}
         <section id="launchpad" className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          
+
           {/* WINDOW A: BROAD YELLOW LAUNCH WINDOW (Columns 1-7 on lg) */}
           <RetroWindow
             id="launchpad"
@@ -671,7 +670,7 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
             {/* Capability Window: Split with Side Panel and Main Well */}
             <div className="p-3 sm:p-5 bg-[#d4d4d4]">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                
+
                 {/* Left Side Panel: Layer / Category Folders (col 1 to 4 on lg) */}
                 <div className="lg:col-span-4 retro-bevel-inset bg-[#ffffff] p-3 space-y-2">
                   <div className="text-xs font-bold text-black uppercase pb-1 border-b border-black/10 font-retro-mono flex items-center gap-1.5">
@@ -692,11 +691,10 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                         <button
                           key={layer.key}
                           onClick={() => setTechLayerFilter(layer.key as TechLayer | 'all')}
-                          className={`w-full text-left px-2.5 py-1.5 text-xs font-bold flex items-center justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-black ${
-                            isSelected
-                              ? 'bg-[#000080] text-white shadow-inner'
-                              : 'retro-key-button bg-[#d4d4d4] text-black hover:bg-[#e8e8e8]'
-                          }`}
+                          className={`w-full text-left px-2.5 py-1.5 text-xs font-bold flex items-center justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-black ${isSelected
+                            ? 'bg-[#000080] text-white shadow-inner'
+                            : 'retro-key-button bg-[#d4d4d4] text-black hover:bg-[#e8e8e8]'
+                            }`}
                         >
                           <div className="flex items-center gap-2">
                             {isSelected ? (
@@ -706,9 +704,8 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                             )}
                             <span>{layer.label}</span>
                           </div>
-                          <span className={`text-[10px] font-retro-mono px-1.5 py-0.2 rounded-none ${
-                            isSelected ? 'bg-yellow-400 text-black' : 'bg-black text-white'
-                          }`}>
+                          <span className={`text-[10px] font-retro-mono px-1.5 py-0.2 rounded-none ${isSelected ? 'bg-yellow-400 text-black' : 'bg-black text-white'
+                            }`}>
                             {layer.count}
                           </span>
                         </button>
@@ -796,11 +793,10 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                 {/* View Switchers */}
                 <button
                   onClick={() => setViewMode('carousel')}
-                  className={`retro-key-button font-bold text-xs px-2.5 py-1 flex items-center gap-1.5 ${
-                    viewMode === 'carousel'
-                      ? 'bg-[#000080] text-white is-pressed shadow-inner'
-                      : 'bg-[#d4d4d4] text-black hover:bg-white'
-                  }`}
+                  className={`retro-key-button font-bold text-xs px-2.5 py-1 flex items-center gap-1.5 ${viewMode === 'carousel'
+                    ? 'bg-[#000080] text-white is-pressed shadow-inner'
+                    : 'bg-[#d4d4d4] text-black hover:bg-white'
+                    }`}
                   aria-pressed={viewMode === 'carousel'}
                 >
                   <span>🎴</span>
@@ -809,11 +805,10 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
 
                 <button
                   onClick={() => setViewMode('grid')}
-                  className={`retro-key-button font-bold text-xs px-2.5 py-1 flex items-center gap-1.5 ${
-                    viewMode === 'grid'
-                      ? 'bg-[#000080] text-white is-pressed shadow-inner'
-                      : 'bg-[#d4d4d4] text-black hover:bg-white'
-                  }`}
+                  className={`retro-key-button font-bold text-xs px-2.5 py-1 flex items-center gap-1.5 ${viewMode === 'grid'
+                    ? 'bg-[#000080] text-white is-pressed shadow-inner'
+                    : 'bg-[#d4d4d4] text-black hover:bg-white'
+                    }`}
                   aria-pressed={viewMode === 'grid'}
                 >
                   <span>🗂</span>
@@ -854,11 +849,10 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                       setProjectFilter('all');
                       setActiveProjectIndex(0);
                     }}
-                    className={`retro-key-button font-bold text-xs px-2 py-0.5 ${
-                      projectFilter === 'all'
-                        ? 'retro-key-button-purple is-pressed'
-                        : 'bg-[#d4d4d4] text-black hover:bg-white'
-                    }`}
+                    className={`retro-key-button font-bold text-xs px-2 py-0.5 ${projectFilter === 'all'
+                      ? 'retro-key-button-purple is-pressed'
+                      : 'bg-[#d4d4d4] text-black hover:bg-white'
+                      }`}
                   >
                     Semua ({projects.length})
                   </button>
@@ -868,11 +862,10 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                       setProjectFilter('fullstack');
                       setActiveProjectIndex(0);
                     }}
-                    className={`retro-key-button font-bold text-xs px-2 py-0.5 ${
-                      projectFilter === 'fullstack'
-                        ? 'retro-key-button-purple is-pressed'
-                        : 'bg-[#d4d4d4] text-black hover:bg-white'
-                    }`}
+                    className={`retro-key-button font-bold text-xs px-2 py-0.5 ${projectFilter === 'fullstack'
+                      ? 'retro-key-button-purple is-pressed'
+                      : 'bg-[#d4d4d4] text-black hover:bg-white'
+                      }`}
                   >
                     Full-Stack ({projects.filter((p) => p.category === 'fullstack').length})
                   </button>
@@ -882,11 +875,10 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                       setProjectFilter('mobile');
                       setActiveProjectIndex(0);
                     }}
-                    className={`retro-key-button font-bold text-xs px-2 py-0.5 ${
-                      projectFilter === 'mobile'
-                        ? 'retro-key-button-purple is-pressed'
-                        : 'bg-[#d4d4d4] text-black hover:bg-white'
-                    }`}
+                    className={`retro-key-button font-bold text-xs px-2 py-0.5 ${projectFilter === 'mobile'
+                      ? 'retro-key-button-purple is-pressed'
+                      : 'bg-[#d4d4d4] text-black hover:bg-white'
+                      }`}
                   >
                     Mobile ({projects.filter((p) => p.category === 'mobile').length})
                   </button>
@@ -903,7 +895,7 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
             {/* Window Content: White Sunken Gallery Well */}
             <div className="p-4 sm:p-6 bg-[#d4d4d4]">
               <div className="retro-bevel-inset bg-white p-4 sm:p-7 min-h-[550px] flex flex-col justify-between">
-                
+
                 {filteredProjects.length === 0 ? (
                   <div className="flex-1 flex flex-col items-center justify-center text-center p-8 text-black/70 font-retro-mono space-y-2">
                     <span className="text-3xl">📁</span>
@@ -940,13 +932,12 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                             onMouseMove={isActive ? handleCardMouseMove : undefined}
                             onMouseLeave={isActive ? handleCardMouseLeave : undefined}
                             style={isActive ? tiltStyle : undefined}
-                            className={`polaroid-card ${
-                              isActive
-                                ? 'active cursor-default'
-                                : isPrev
+                            className={`polaroid-card ${isActive
+                              ? 'active cursor-default'
+                              : isPrev
                                 ? 'prev cursor-pointer'
                                 : 'next cursor-pointer'
-                            }`}
+                              }`}
                             tabIndex={0}
                             role="button"
                             aria-label={`Lihat karya ${project.title}`}
@@ -956,16 +947,14 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                               onClick={() => {
                                 if (isActive) onOpenProject(project);
                               }}
-                              className={`retro-bevel-inset bg-black overflow-hidden relative aspect-[16/10] sm:aspect-[4/3] w-full ${
-                                isActive ? 'cursor-pointer' : ''
-                              }`}
+                              className={`retro-bevel-inset bg-black overflow-hidden relative aspect-[16/10] sm:aspect-[4/3] w-full ${isActive ? 'cursor-pointer' : ''
+                                }`}
                             >
                               <img
                                 src={project.imageUrl || (project.images && project.images[0]) || '/avatar.svg'}
                                 alt={project.title}
-                                className={`w-full h-full ${
-                                  project.imageFit === 'contain' ? 'object-contain' : 'object-cover'
-                                }`}
+                                className={`w-full h-full ${project.imageFit === 'contain' ? 'object-contain' : 'object-cover'
+                                  }`}
                                 loading="lazy"
                               />
                               {project.featured && (
@@ -1103,9 +1092,8 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                             <img
                               src={project.imageUrl || (project.images && project.images[0]) || '/avatar.svg'}
                               alt={project.title}
-                              className={`w-full h-full ${
-                                project.imageFit === 'contain' ? 'object-contain' : 'object-cover'
-                              } group-hover:scale-105 transition-transform duration-200`}
+                              className={`w-full h-full ${project.imageFit === 'contain' ? 'object-contain' : 'object-cover'
+                                } group-hover:scale-105 transition-transform duration-200`}
                               loading="lazy"
                             />
                             {project.featured && (
@@ -1232,11 +1220,10 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                       <div
                         key={si}
                         onClick={() => setActiveStepIndex(si)}
-                        className={`flex-1 cursor-pointer transition-none flex items-center justify-center text-[10px] font-retro-mono font-black ${
-                          si <= activeStepIndex
-                            ? 'bg-[#000080] text-white'
-                            : 'bg-[#d4d4d4] text-black hover:bg-yellow-200'
-                        }`}
+                        className={`flex-1 cursor-pointer transition-none flex items-center justify-center text-[10px] font-retro-mono font-black ${si <= activeStepIndex
+                          ? 'bg-[#000080] text-white'
+                          : 'bg-[#d4d4d4] text-black hover:bg-yellow-200'
+                          }`}
                         title={`Lompat ke Step ${si + 1}`}
                       >
                         {si + 1}
@@ -1254,16 +1241,14 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                     <div
                       key={item.id}
                       onClick={() => setActiveStepIndex(index)}
-                      className={`retro-bevel-raised transition-none cursor-pointer ${
-                        isActive ? 'bg-[#ffff00]' : 'bg-[#d4d4d4]'
-                      }`}
+                      className={`retro-bevel-raised transition-none cursor-pointer ${isActive ? 'bg-[#ffff00]' : 'bg-[#d4d4d4]'
+                        }`}
                     >
                       {/* Step Header */}
                       <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-black/10">
                         <div className="flex items-center gap-2.5">
-                          <span className={`w-6 h-6 flex items-center justify-center font-retro-mono font-black text-xs ${
-                            isActive ? 'bg-black text-[#ffff00]' : 'bg-[#000080] text-white'
-                          }`}>
+                          <span className={`w-6 h-6 flex items-center justify-center font-retro-mono font-black text-xs ${isActive ? 'bg-black text-[#ffff00]' : 'bg-[#000080] text-white'
+                            }`}>
                             0{index + 1}
                           </span>
                           <div>
@@ -1441,7 +1426,9 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                     </button>
 
                     <a
-                      href={`mailto:${profile.contact.email}`}
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.contact.email)}&su=${encodeURIComponent(`Kolaborasi / Proyek — ${profile.name}`)}`}
+                      target="_blank"
+                      rel="noreferrer"
                       className="retro-key-button px-4 py-1.5 text-xs font-bold bg-[#ffff00] text-black flex items-center gap-1.5"
                     >
                       <Send className="w-3.5 h-3.5" />
@@ -1481,7 +1468,9 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
               {/* Dialog Buttons */}
               <div className="flex justify-end gap-2 pt-1">
                 <a
-                  href={`mailto:${profile.contact.email}`}
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.contact.email)}&su=${encodeURIComponent(`Kolaborasi / Proyek — ${profile.name}`)}`}
+                  target="_blank"
+                  rel="noreferrer"
                   className="retro-key-button px-5 py-2 text-xs font-bold bg-[#d4d4d4] hover:bg-white"
                 >
                   [ OK ]
@@ -1507,7 +1496,7 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
         {/* ================= 9. BROAD FOOTER WITH FOLDER-LIKE LINK HEADINGS ================= */}
         <footer className="retro-bevel-raised bg-[#d4d4d4] p-5 sm:p-7 space-y-6 mt-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            
+
             {/* Folder Group 1: Navigation */}
             <div className="space-y-2">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-[#000080] font-retro-mono pb-1 border-b border-black/20">
@@ -1583,7 +1572,9 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
                 )}
                 <li>
                   <a
-                    href={`mailto:${profile.contact.email}`}
+                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.contact.email)}&su=${encodeURIComponent(`Kolaborasi / Proyek — ${profile.name}`)}`}
+                    target="_blank"
+                    rel="noreferrer"
                     className="text-black hover:text-[#0000ff] hover:underline flex items-center gap-1"
                   >
                     <span>✉</span>
@@ -1616,7 +1607,7 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
 
       {/* ================= 10. CLASSIC WINDOWS BOTTOM TASKBAR ================= */}
       <div className="fixed bottom-0 left-0 right-0 z-50 bg-[#d4d4d4] border-t-2 border-t-white border-b-2 border-b-black shadow-[0_-2px_6px_rgba(0,0,0,0.5)] px-2 py-1 flex items-center justify-between text-xs select-none">
-        
+
         {/* Left: Start Button & Active Tasks */}
         <div className="flex items-center gap-2">
           {/* Start Button */}
@@ -1625,9 +1616,8 @@ const RetroDesktopView: React.FC<TemplateComponentProps> = ({
               data-start-button
               onClick={() => setIsStartMenuOpen(!isStartMenuOpen)}
               aria-expanded={isStartMenuOpen}
-              className={`retro-key-button px-2.5 py-1 text-xs font-bold flex items-center gap-1.5 bg-[#d4d4d4] active:bg-[#c0c0c0] ${
-                isStartMenuOpen ? 'is-pressed' : ''
-              }`}
+              className={`retro-key-button px-2.5 py-1 text-xs font-bold flex items-center gap-1.5 bg-[#d4d4d4] active:bg-[#c0c0c0] ${isStartMenuOpen ? 'is-pressed' : ''
+                }`}
             >
               <span className="w-3.5 h-3.5 bg-[#000080] text-white flex items-center justify-center text-[10px] font-black shadow-inner">
                 ⊞
