@@ -10,7 +10,8 @@ import {
   Plus, Trash2, ChevronDown, ChevronUp, X, Eye, LogOut,
   Upload, Download, Copy, Database, Search,
   Layers, HardDrive, CheckCircle2, AlertCircle, Sparkles, Image as ImageIcon,
-  Star, ChevronLeft, ChevronRight, Images, UploadCloud, Palette, Newspaper
+  Star, ChevronLeft, ChevronRight, Images, UploadCloud, Palette, Newspaper,
+  GripVertical, ArrowUp, ArrowDown
 } from 'lucide-react';
 
 /* ───────── Toast Notification ───────── */
@@ -50,6 +51,59 @@ const btnDanger = 'inline-flex items-center justify-center gap-2 px-3 py-2 round
 const btnGhost = 'inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl hover:bg-[#334155] text-[#94a3b8] hover:text-white text-sm font-medium transition-all cursor-pointer';
 
 type AdminTab = 'profile' | 'projects' | 'techStack' | 'experience' | 'news' | 'templates' | 'backup';
+
+const ADMIN_TAB_STORAGE_KEY = 'asbrnn_admin_active_tab';
+const VALID_ADMIN_TABS: AdminTab[] = ['profile', 'projects', 'techStack', 'experience', 'news', 'templates', 'backup'];
+
+function isValidAdminTab(value: string | null): value is AdminTab {
+  return value !== null && (VALID_ADMIN_TABS as string[]).includes(value);
+}
+
+function getInitialAdminTab(): AdminTab {
+  if (typeof window === 'undefined') return 'profile';
+  try {
+    const hash = window.location.hash || '';
+    const queryIdx = hash.indexOf('?');
+    if (queryIdx !== -1) {
+      const params = new URLSearchParams(hash.slice(queryIdx + 1));
+      const tabFromHash = params.get('tab');
+      if (isValidAdminTab(tabFromHash)) {
+        sessionStorage.setItem(ADMIN_TAB_STORAGE_KEY, tabFromHash);
+        return tabFromHash;
+      }
+    }
+    const stored = sessionStorage.getItem(ADMIN_TAB_STORAGE_KEY);
+    if (isValidAdminTab(stored)) {
+      return stored;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return 'profile';
+}
+
+function persistAdminTab(tab: AdminTab): void {
+  if (typeof window === 'undefined') return;
+  try {
+    sessionStorage.setItem(ADMIN_TAB_STORAGE_KEY, tab);
+    const nextHash = `#/admin?tab=${tab}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
+    }
+  } catch {
+    // ignore
+  }
+}
+
+function reorderArray<T>(list: T[], fromIndex: number, toIndex: number): T[] {
+  if (fromIndex === toIndex || fromIndex < 0 || toIndex < 0 || fromIndex >= list.length || toIndex >= list.length) {
+    return list;
+  }
+  const copy = [...list];
+  const [moved] = copy.splice(fromIndex, 1);
+  copy.splice(toIndex, 0, moved);
+  return copy;
+}
 
 const tabs: { id: AdminTab; label: string; icon: React.ReactNode; badgeKey?: 'projects' | 'tech' | 'exp' | 'news' }[] = [
   { id: 'profile', label: 'Profil & Kontak', icon: <User className="w-4 h-4" /> },
@@ -493,6 +547,21 @@ const ProjectGalleryUploadField: React.FC<{
 /* ══════════════════════════════════════════════
    COLLAPSIBLE CARD
    ══════════════════════════════════════════════ */
+interface CardReorderControls {
+  index: number;
+  total: number;
+  canReorder: boolean;
+  disabledReason?: string;
+  isDragging?: boolean;
+  isDragOver?: boolean;
+  onMoveUp: () => void;
+  onMoveDown: () => void;
+  onDragStart: () => void;
+  onDragEnter: () => void;
+  onDragEnd: () => void;
+  onDrop: () => void;
+}
+
 const CollapsibleCard: React.FC<{
   title: string;
   subtitle?: string;
@@ -500,15 +569,58 @@ const CollapsibleCard: React.FC<{
   imageThumbnail?: string;
   onDelete?: () => void;
   onDuplicate?: () => void;
+  reorderControls?: CardReorderControls;
   defaultOpen?: boolean;
   children: React.ReactNode;
-}> = ({ title, subtitle, badge, imageThumbnail, onDelete, onDuplicate, defaultOpen = false, children }) => {
+}> = ({ title, subtitle, badge, imageThumbnail, onDelete, onDuplicate, reorderControls, defaultOpen = false, children }) => {
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className={`${cardClass} overflow-hidden transition-all duration-200 border-l-4 ${open ? 'border-l-sky-500' : 'border-l-transparent'}`}>
-      <div className="flex items-center justify-between cursor-pointer select-none" onClick={() => setOpen(!open)}>
-        <div className="flex items-center gap-3.5 min-w-0">
+    <div
+      onDragOver={reorderControls?.canReorder ? (e => { e.preventDefault(); reorderControls.onDragEnter(); }) : undefined}
+      onDrop={reorderControls?.canReorder ? (e => { e.preventDefault(); reorderControls.onDrop(); }) : undefined}
+      className={`${cardClass} overflow-hidden transition-all duration-200 border-l-4 ${
+        reorderControls?.isDragOver
+          ? 'ring-2 ring-sky-400 border-l-sky-400 bg-sky-950/25'
+          : open
+            ? 'border-l-sky-500'
+            : 'border-l-transparent'
+      } ${reorderControls?.isDragging ? 'opacity-50 scale-[0.99]' : ''}`}
+    >
+      <div
+        draggable={!!reorderControls?.canReorder}
+        onDragStart={reorderControls?.canReorder ? (e => {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', String(reorderControls.index));
+          reorderControls.onDragStart();
+        }) : undefined}
+        onDragEnd={reorderControls?.onDragEnd}
+        className="flex items-center justify-between cursor-pointer select-none"
+        onClick={() => setOpen(!open)}
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          {reorderControls && (
+            <div
+              onClick={e => e.stopPropagation()}
+              title={
+                reorderControls.canReorder
+                  ? 'Seret atas/bawah untuk mengurutkan'
+                  : (reorderControls.disabledReason || 'Pengurutan dinonaktifkan saat filter aktif')
+              }
+              className={`p-1.5 rounded-lg border transition-colors shrink-0 ${
+                reorderControls.canReorder
+                  ? 'border-[#334155] bg-[#0f172a] text-[#94a3b8] hover:text-white hover:border-sky-500/50 cursor-grab active:cursor-grabbing'
+                  : 'border-transparent text-[#475569] cursor-not-allowed opacity-50'
+              }`}
+            >
+              <GripVertical className="w-4 h-4" />
+            </div>
+          )}
+          {reorderControls && (
+            <span className="hidden sm:inline-flex items-center justify-center min-w-[26px] h-6 px-1.5 rounded-md bg-[#0f172a] border border-[#334155] text-[11px] font-mono font-bold text-[#94a3b8] shrink-0">
+              #{reorderControls.index + 1}
+            </span>
+          )}
           {imageThumbnail && (
             <img
               src={imageThumbnail}
@@ -530,7 +642,29 @@ const CollapsibleCard: React.FC<{
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 ml-3 shrink-0">
+        <div className="flex items-center gap-1 ml-3 shrink-0">
+          {reorderControls && (
+            <>
+              <button
+                type="button"
+                disabled={!reorderControls.canReorder || reorderControls.index === 0}
+                title={reorderControls.canReorder ? 'Geser ke atas' : reorderControls.disabledReason}
+                className="p-1.5 rounded-lg hover:bg-[#334155] text-[#94a3b8] hover:text-white transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                onClick={e => { e.stopPropagation(); reorderControls.onMoveUp(); }}
+              >
+                <ArrowUp className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                disabled={!reorderControls.canReorder || reorderControls.index >= reorderControls.total - 1}
+                title={reorderControls.canReorder ? 'Geser ke bawah' : reorderControls.disabledReason}
+                className="p-1.5 rounded-lg hover:bg-[#334155] text-[#94a3b8] hover:text-white transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                onClick={e => { e.stopPropagation(); reorderControls.onMoveDown(); }}
+              >
+                <ArrowDown className="w-3.5 h-3.5" />
+              </button>
+            </>
+          )}
           {onDuplicate && (
             <button
               type="button"
@@ -579,84 +713,88 @@ const ProfileEditor: React.FC<{
 
   return (
     <div className="space-y-6">
-      <div className={cardClass}>
-        <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-          <User className="w-4 h-4 text-sky-400" /> Foto & Identitas Utama
-        </h3>
-        
-        <div className="mb-6">
-          <ImageUploadField
-            label="Foto Avatar / Profil"
-            value={data.avatarUrl}
-            onChange={url => update('avatarUrl', url)}
-            onUpload={onUploadImage}
-            showToast={showToast}
-            placeholder="/avatar.svg atau https://..."
-            aspect="square"
-          />
+      <div className="grid grid-cols-1 2xl:grid-cols-12 gap-6 items-start">
+        <div className={cardClass + ' 2xl:col-span-7'}>
+          <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
+            <User className="w-4 h-4 text-sky-400" /> Foto & Identitas Utama
+          </h3>
+
+          <div className="mb-6">
+            <ImageUploadField
+              label="Foto Avatar / Profil"
+              value={data.avatarUrl}
+              onChange={url => update('avatarUrl', url)}
+              onUpload={onUploadImage}
+              showToast={showToast}
+              placeholder="/avatar.svg atau https://..."
+              aspect="square"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div>
+              <label className={labelClass}>Nama Lengkap</label>
+              <input className={inputClass} value={data.name} onChange={e => update('name', e.target.value)} placeholder="Contoh: Ahmad Fauzi" />
+            </div>
+            <div>
+              <label className={labelClass}>Tagline / Keahlian Utama</label>
+              <input className={inputClass} value={data.tagline} onChange={e => update('tagline', e.target.value)} placeholder="Contoh: Full-Stack & Mobile Developer" />
+            </div>
+            <div>
+              <label className={labelClass}>Pendidikan / Afiliasi</label>
+              <input className={inputClass} value={data.education} onChange={e => update('education', e.target.value)} placeholder="Contoh: Teknik Informatika (S1) • Universitas..." />
+            </div>
+            <div className="md:col-span-2 xl:col-span-2">
+              <label className={labelClass}>Status Ketersediaan</label>
+              <input className={inputClass} value={data.status} onChange={e => update('status', e.target.value)} placeholder="Contoh: Available for Engineering Roles & Projects" />
+            </div>
+            <div>
+              <label className={labelClass}>Label Pengalaman / Mulai Aktif</label>
+              <input className={inputClass} value={data.experienceStart} onChange={e => update('experienceStart', e.target.value)} placeholder="Contoh: Active Developer / 2024" />
+            </div>
+            <div className="col-span-full">
+              <label className={labelClass}>Bio / Ringkasan Diri</label>
+              <textarea className={inputClass + ' min-h-[120px] resize-y'} value={data.bio} onChange={e => update('bio', e.target.value)} placeholder="Tuliskan bio atau rangkuman profil kamu..." />
+            </div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className={labelClass}>Nama Lengkap</label>
-            <input className={inputClass} value={data.name} onChange={e => update('name', e.target.value)} placeholder="Contoh: Ahmad Fauzi" />
+        <div className="2xl:col-span-5 space-y-6">
+          <div className={cardClass}>
+            <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
+              <Layers className="w-4 h-4 text-sky-400" /> Kontak & Tautan Media Sosial
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-1 gap-4">
+              <div>
+                <label className={labelClass}>Email</label>
+                <input className={inputClass} type="email" value={data.contact.email} onChange={e => updateContact('email', e.target.value)} placeholder="email@kamu.com" />
+              </div>
+              <div>
+                <label className={labelClass}>GitHub URL</label>
+                <input className={inputClass} value={data.contact.github} onChange={e => updateContact('github', e.target.value)} placeholder="https://github.com/username" />
+              </div>
+              <div>
+                <label className={labelClass}>LinkedIn URL</label>
+                <input className={inputClass} value={data.contact.linkedin} onChange={e => updateContact('linkedin', e.target.value)} placeholder="https://linkedin.com/in/username" />
+              </div>
+              <div>
+                <label className={labelClass}>Lokasi (Kota, Negara)</label>
+                <input className={inputClass} value={data.contact.location} onChange={e => updateContact('location', e.target.value)} placeholder="Contoh: Bandung, Indonesia" />
+              </div>
+            </div>
           </div>
-          <div>
-            <label className={labelClass}>Tagline / Keahlian Utama</label>
-            <input className={inputClass} value={data.tagline} onChange={e => update('tagline', e.target.value)} placeholder="Contoh: Full-Stack & Mobile Developer" />
-          </div>
-          <div>
-            <label className={labelClass}>Pendidikan / Afiliasi</label>
-            <input className={inputClass} value={data.education} onChange={e => update('education', e.target.value)} placeholder="Contoh: Teknik Informatika (S1) • Universitas..." />
-          </div>
-          <div>
-            <label className={labelClass}>Status Ketersediaan</label>
-            <input className={inputClass} value={data.status} onChange={e => update('status', e.target.value)} placeholder="Contoh: Available for Engineering Roles & Projects" />
-          </div>
-          <div>
-            <label className={labelClass}>Label Pengalaman / Mulai Aktif</label>
-            <input className={inputClass} value={data.experienceStart} onChange={e => update('experienceStart', e.target.value)} placeholder="Contoh: Active Developer / 2024" />
-          </div>
-          <div className="md:col-span-2">
-            <label className={labelClass}>Bio / Ringkasan Diri</label>
-            <textarea className={inputClass + ' min-h-[90px] resize-y'} value={data.bio} onChange={e => update('bio', e.target.value)} placeholder="Tuliskan bio atau rangkuman profil kamu..." />
+
+          <div className={cardClass}>
+            <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-sky-400" /> Bidang Minat / Interests
+            </h3>
+            <TagListEditor
+              tags={data.interests || []}
+              onChange={t => update('interests', t)}
+              placeholder="Ketik topik minat lalu tekan Enter (contoh: Web Architecture, AI Engineering)..."
+            />
           </div>
         </div>
-      </div>
-
-      <div className={cardClass}>
-        <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-          <Layers className="w-4 h-4 text-sky-400" /> Kontak & Tautan Media Sosial
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className={labelClass}>Email</label>
-            <input className={inputClass} type="email" value={data.contact.email} onChange={e => updateContact('email', e.target.value)} placeholder="email@kamu.com" />
-          </div>
-          <div>
-            <label className={labelClass}>GitHub URL</label>
-            <input className={inputClass} value={data.contact.github} onChange={e => updateContact('github', e.target.value)} placeholder="https://github.com/username" />
-          </div>
-          <div>
-            <label className={labelClass}>LinkedIn URL</label>
-            <input className={inputClass} value={data.contact.linkedin} onChange={e => updateContact('linkedin', e.target.value)} placeholder="https://linkedin.com/in/username" />
-          </div>
-          <div>
-            <label className={labelClass}>Lokasi (Kota, Negara)</label>
-            <input className={inputClass} value={data.contact.location} onChange={e => updateContact('location', e.target.value)} placeholder="Contoh: Bandung, Indonesia" />
-          </div>
-        </div>
-      </div>
-
-      <div className={cardClass}>
-        <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-sky-400" /> Bidang Minat / Interests
-        </h3>
-        <TagListEditor
-          tags={data.interests || []}
-          onChange={t => update('interests', t)}
-          placeholder="Ketik topik minat lalu tekan Enter (contoh: Web Architecture, AI Engineering)..."
-        />
       </div>
 
       <div className="flex justify-end pt-2">
@@ -680,6 +818,18 @@ const ProjectsEditor: React.FC<{
 }> = ({ data, onChange, onSave, onUploadImage, showToast }) => {
   const [filterCategory, setFilterCategory] = useState<'all' | 'fullstack' | 'mobile'>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
+
+  const canReorder = filterCategory === 'all' && searchQuery.trim() === '';
+
+  const moveProject = (fromIdx: number, toIdx: number) => {
+    if (!canReorder) return;
+    const next = reorderArray(data, fromIdx, toIdx);
+    if (next !== data) {
+      onChange(next);
+    }
+  };
 
   const updateProject = (index: number, partial: Partial<Project>) => {
     const updated = [...data];
@@ -786,6 +936,25 @@ const ProjectsEditor: React.FC<{
       </div>
 
       {/* Projects List */}
+      {!canReorder && (
+        <div className="px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 flex items-center justify-between gap-2">
+          <span>
+            Mode filter/pencarian aktif — pilih <strong>Semua</strong> dan kosongkan pencarian untuk drag-and-drop urutan tampilan proyek.
+          </span>
+          <button
+            type="button"
+            onClick={() => { setFilterCategory('all'); setSearchQuery(''); }}
+            className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-semibold shrink-0 cursor-pointer"
+          >
+            Reset Filter
+          </button>
+        </div>
+      )}
+      {canReorder && data.length > 1 && (
+        <p className="text-xs text-[#94a3b8] px-1">
+          Seret ikon titik enam (<span className="text-sky-400 font-semibold">⋮⋮</span>) atau klik panah atas/bawah untuk mengatur urutan tampil proyek di halaman portofolio.
+        </p>
+      )}
       <div className="space-y-4">
         {filteredProjects.length === 0 ? (
           <div className="text-center py-12 bg-[#1e293b] rounded-2xl border border-[#334155]">
@@ -801,8 +970,29 @@ const ProjectsEditor: React.FC<{
               imageThumbnail={project.imageUrl}
               onDuplicate={() => duplicateProject(i)}
               onDelete={() => deleteProject(i)}
+              reorderControls={{
+                index: i,
+                total: data.length,
+                canReorder,
+                disabledReason: 'Reset filter/pencarian untuk mengurutkan proyek',
+                isDragging: dragIndex === i,
+                isDragOver: dragOverIndex === i && dragIndex !== i,
+                onMoveUp: () => moveProject(i, i - 1),
+                onMoveDown: () => moveProject(i, i + 1),
+                onDragStart: () => { setDragIndex(i); setDragOverIndex(i); },
+                onDragEnter: () => setDragOverIndex(i),
+                onDrop: () => {
+                  if (dragIndex !== null && dragIndex !== i) {
+                    moveProject(dragIndex, i);
+                    showToast('Urutan proyek diperbarui! Klik Simpan ke File Code untuk menyimpan permanen.');
+                  }
+                  setDragIndex(null);
+                  setDragOverIndex(null);
+                },
+                onDragEnd: () => { setDragIndex(null); setDragOverIndex(null); },
+              }}
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 <div>
                   <label className={labelClass}>ID Slug (Unik)</label>
                   <input className={inputClass} value={project.id} onChange={e => updateProject(i, { id: e.target.value })} />
@@ -811,10 +1001,6 @@ const ProjectsEditor: React.FC<{
                   <label className={labelClass}>Judul Proyek</label>
                   <input className={inputClass} value={project.title} onChange={e => updateProject(i, { title: e.target.value })} />
                 </div>
-                <div className="md:col-span-2">
-                  <label className={labelClass}>Subjudul / Tagline Singkat</label>
-                  <input className={inputClass} value={project.subtitle} onChange={e => updateProject(i, { subtitle: e.target.value })} />
-                </div>
                 <div>
                   <label className={labelClass}>Kategori</label>
                   <select className={inputClass} value={project.category} onChange={e => updateProject(i, { category: e.target.value as 'fullstack' | 'mobile' })}>
@@ -822,13 +1008,17 @@ const ProjectsEditor: React.FC<{
                     <option value="mobile">Mobile</option>
                   </select>
                 </div>
+                <div className="col-span-full">
+                  <label className={labelClass}>Subjudul / Tagline Singkat</label>
+                  <input className={inputClass} value={project.subtitle} onChange={e => updateProject(i, { subtitle: e.target.value })} />
+                </div>
                 <div>
                   <label className={labelClass}>Peran Kamu (Role)</label>
                   <input className={inputClass} value={project.role} onChange={e => updateProject(i, { role: e.target.value })} placeholder="e.g. Lead Full-Stack Engineer" />
                 </div>
 
                 {/* Multi-Image Gallery Manager */}
-                <div className="md:col-span-2">
+                <div className="col-span-full">
                   <ProjectGalleryUploadField
                     images={project.images || (project.imageUrl ? [project.imageUrl] : [])}
                     imageUrl={project.imageUrl}
@@ -864,7 +1054,7 @@ const ProjectsEditor: React.FC<{
                 </div>
 
                 {/* Checkboxes */}
-                <div className="md:col-span-2 flex flex-wrap items-center gap-6 p-4 rounded-xl bg-[#0f172a] border border-[#334155]">
+                <div className="col-span-full flex flex-wrap items-center gap-6 p-4 rounded-xl bg-[#0f172a] border border-[#334155]">
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
@@ -895,7 +1085,7 @@ const ProjectsEditor: React.FC<{
                 </div>
 
                 {project.isPrivateRepo && (
-                  <div className="md:col-span-2">
+                  <div className="col-span-full">
                     <label className={labelClass}>Alasan Repository Privat</label>
                     <input
                       className={inputClass}
@@ -906,17 +1096,17 @@ const ProjectsEditor: React.FC<{
                   </div>
                 )}
 
-                <div className="md:col-span-2">
+                <div className="col-span-full">
                   <label className={labelClass}>Summary (Tampil di Kartu Proyek)</label>
-                  <textarea className={inputClass + ' min-h-[70px] resize-y'} value={project.summary} onChange={e => updateProject(i, { summary: e.target.value })} />
+                  <textarea className={inputClass + ' min-h-[85px] resize-y'} value={project.summary} onChange={e => updateProject(i, { summary: e.target.value })} />
                 </div>
-                <div className="md:col-span-2">
+                <div className="col-span-full">
                   <label className={labelClass}>Description Lengkap (Tampil di Modal Case Study)</label>
-                  <textarea className={inputClass + ' min-h-[90px] resize-y'} value={project.description} onChange={e => updateProject(i, { description: e.target.value })} />
+                  <textarea className={inputClass + ' min-h-[120px] resize-y'} value={project.description} onChange={e => updateProject(i, { description: e.target.value })} />
                 </div>
-                <div className="md:col-span-2">
+                <div className="col-span-full">
                   <label className={labelClass}>Tantangan & Solusi (Challenges)</label>
-                  <textarea className={inputClass + ' min-h-[70px] resize-y'} value={project.challenges} onChange={e => updateProject(i, { challenges: e.target.value })} />
+                  <textarea className={inputClass + ' min-h-[90px] resize-y'} value={project.challenges} onChange={e => updateProject(i, { challenges: e.target.value })} />
                 </div>
               </div>
 
@@ -1072,7 +1262,7 @@ const TechStackEditor: React.FC<{
             subtitle={`${item.layer.toUpperCase()} · ${item.category} · ${item.roleTag || ''}`}
             onDelete={() => deleteItem(i)}
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               <div>
                 <label className={labelClass}>Nama Teknologi</label>
                 <input className={inputClass} value={item.name} onChange={e => updateItem(i, { name: e.target.value })} />
@@ -1119,9 +1309,9 @@ const TechStackEditor: React.FC<{
                 <label className={labelClass}>Lama Pengalaman</label>
                 <input className={inputClass} value={item.experienceYears || ''} onChange={e => updateItem(i, { experienceYears: e.target.value })} placeholder="e.g. 2+ Tahun" />
               </div>
-              <div className="md:col-span-2">
+              <div className="col-span-full">
                 <label className={labelClass}>Konteks Penggunaan</label>
-                <textarea className={inputClass + ' min-h-[70px] resize-y'} value={item.usageContext} onChange={e => updateItem(i, { usageContext: e.target.value })} placeholder="Bagaimana kamu mengimplementasikan teknologi ini..." />
+                <textarea className={inputClass + ' min-h-[85px] resize-y'} value={item.usageContext} onChange={e => updateItem(i, { usageContext: e.target.value })} placeholder="Bagaimana kamu mengimplementasikan teknologi ini..." />
               </div>
             </div>
 
@@ -1154,6 +1344,16 @@ const ExperienceEditor: React.FC<{
   onSave: () => void;
   showToast: (msg: string, type?: 'success' | 'error') => void;
 }> = ({ data, onChange, onSave, showToast }) => {
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
+
+  const moveItem = (fromIdx: number, toIdx: number) => {
+    const next = reorderArray(data, fromIdx, toIdx);
+    if (next !== data) {
+      onChange(next);
+    }
+  };
+
   const updateItem = (index: number, partial: Partial<ExperienceItem>) => {
     const updated = [...data];
     updated[index] = { ...updated[index], ...partial };
@@ -1197,6 +1397,11 @@ const ExperienceEditor: React.FC<{
       </div>
 
       <div className="space-y-4">
+        {data.length > 1 && (
+          <p className="text-xs text-[#94a3b8] px-1">
+            Seret ikon titik enam (<span className="text-sky-400 font-semibold">⋮⋮</span>) atau klik panah atas/bawah untuk mengatur urutan linimasa pengalaman di website.
+          </p>
+        )}
         {data.map((item, i) => (
           <CollapsibleCard
             key={item.id || i}
@@ -1204,8 +1409,28 @@ const ExperienceEditor: React.FC<{
             subtitle={`${item.organization} · ${item.period}`}
             badge={item.badge}
             onDelete={() => deleteItem(i)}
+            reorderControls={{
+              index: i,
+              total: data.length,
+              canReorder: true,
+              isDragging: dragIndex === i,
+              isDragOver: dragOverIndex === i && dragIndex !== i,
+              onMoveUp: () => moveItem(i, i - 1),
+              onMoveDown: () => moveItem(i, i + 1),
+              onDragStart: () => { setDragIndex(i); setDragOverIndex(i); },
+              onDragEnter: () => setDragOverIndex(i),
+              onDrop: () => {
+                if (dragIndex !== null && dragIndex !== i) {
+                  moveItem(dragIndex, i);
+                  showToast('Urutan experience diperbarui! Klik Simpan ke File Code untuk menyimpan permanen.');
+                }
+                setDragIndex(null);
+                setDragOverIndex(null);
+              },
+              onDragEnd: () => { setDragIndex(null); setDragOverIndex(null); },
+            }}
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               <div>
                 <label className={labelClass}>ID Slug</label>
                 <input className={inputClass} value={item.id} onChange={e => updateItem(i, { id: e.target.value })} />
@@ -1235,9 +1460,9 @@ const ExperienceEditor: React.FC<{
                   <option value="security">Security (Keamanan Siber)</option>
                 </select>
               </div>
-              <div className="md:col-span-2">
+              <div className="col-span-full">
                 <label className={labelClass}>Deskripsi Pengalaman</label>
-                <textarea className={inputClass + ' min-h-[90px] resize-y'} value={item.description} onChange={e => updateItem(i, { description: e.target.value })} />
+                <textarea className={inputClass + ' min-h-[110px] resize-y'} value={item.description} onChange={e => updateItem(i, { description: e.target.value })} />
               </div>
             </div>
 
@@ -1396,44 +1621,45 @@ const BackupAndSyncTab: React.FC<{
         </div>
       </div>
 
-      {/* Copy TypeScript code */}
-      <div className={cardClass}>
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
-          <div>
+      {/* Copy TypeScript code & Manual JSON Paste */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
+        <div className={cardClass + ' h-full flex flex-col justify-between'}>
+          <div className="mb-4">
             <h4 className="text-base font-bold text-white flex items-center gap-2">
               <Copy className="w-4 h-4 text-sky-400" /> Salin Kode TypeScript (`portfolioData.ts`)
             </h4>
-            <p className="text-xs text-[#94a3b8] mt-1">
+            <p className="text-xs text-[#94a3b8] mt-1 leading-relaxed">
               Salin seluruh kode TypeScript data yang sudah kamu edit ke clipboard untuk ditempel langsung di editor teks (VS Code, dll).
             </p>
           </div>
-          <button onClick={onCopyTsCode} className={btnGhost + ' border border-[#334155]'}>
-            <Copy className="w-4 h-4" /> Salin Kode ke Clipboard
+          <div>
+            <button onClick={onCopyTsCode} className={btnGhost + ' border border-[#334155]'}>
+              <Copy className="w-4 h-4" /> Salin Kode ke Clipboard
+            </button>
+          </div>
+        </div>
+
+        <div className={cardClass}>
+          <h4 className="text-base font-bold text-white mb-2 flex items-center gap-2">
+            <Database className="w-4 h-4 text-sky-400" /> Impor Manual via Paste JSON
+          </h4>
+          <p className="text-xs text-[#94a3b8] mb-3">
+            Atau tempel teks JSON secara langsung di bawah ini untuk mengimpor data:
+          </p>
+          <textarea
+            className={inputClass + ' font-mono text-xs min-h-[110px] resize-y mb-3'}
+            placeholder='{"profile": {...}, "projects": [...]}'
+            value={pasteJson}
+            onChange={e => setPasteJson(e.target.value)}
+          />
+          <button
+            onClick={handlePasteImport}
+            disabled={!pasteJson.trim()}
+            className={btnPrimary}
+          >
+            <Upload className="w-4 h-4" /> Terapkan JSON
           </button>
         </div>
-      </div>
-
-      {/* Manual JSON Paste */}
-      <div className={cardClass}>
-        <h4 className="text-base font-bold text-white mb-2 flex items-center gap-2">
-          <Database className="w-4 h-4 text-sky-400" /> Impor Manual via Paste JSON
-        </h4>
-        <p className="text-xs text-[#94a3b8] mb-3">
-          Atau tempel teks JSON secara langsung di bawah ini untuk mengimpor data:
-        </p>
-        <textarea
-          className={inputClass + ' font-mono text-xs min-h-[110px] resize-y mb-3'}
-          placeholder='{"profile": {...}, "projects": [...]}'
-          value={pasteJson}
-          onChange={e => setPasteJson(e.target.value)}
-        />
-        <button
-          onClick={handlePasteImport}
-          disabled={!pasteJson.trim()}
-          className={btnPrimary}
-        >
-          <Upload className="w-4 h-4" /> Terapkan JSON
-        </button>
       </div>
 
       {/* Reset to Default */}
@@ -1471,9 +1697,18 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
     saveNewsPermanentToCode,
   } = useNewsData();
 
-  const [activeTab, setActiveTab] = useState<AdminTab>('profile');
+  const [activeTab, setActiveTab] = useState<AdminTab>(getInitialAdminTab);
   const { toast, show } = useToast();
   const [isSavingPermanent, setIsSavingPermanent] = useState(false);
+
+  const handleTabChange = useCallback((nextTab: AdminTab) => {
+    setActiveTab(nextTab);
+    persistAdminTab(nextTab);
+  }, []);
+
+  React.useEffect(() => {
+    persistAdminTab(activeTab);
+  }, [activeTab]);
 
   // Local draft states
   const [draftProfile, setDraftProfile] = useState<ProfileData>(profile);
@@ -1486,6 +1721,7 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
 
   // Handle Permanent Save
   const handleSavePermanent = async (templateOverride?: TemplateId) => {
+    persistAdminTab(activeTab);
     setIsSavingPermanent(true);
     // First save all drafts into local storage/context
     setProfile(draftProfile);
@@ -1583,7 +1819,7 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
 
       {/* Header */}
       <header className="sticky top-0 z-50 bg-[#0f172a]/90 backdrop-blur-2xl border-b border-[#1e293b]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+        <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               onClick={onBack}
@@ -1644,10 +1880,10 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
       </header>
 
       {/* Main Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6">
         {/* Sidebar Nav */}
-        <nav className="lg:w-60 shrink-0">
-          <div className="lg:sticky lg:top-20 space-y-1">
+        <nav className="lg:w-60 xl:w-64 shrink-0">
+          <div className="lg:sticky lg:top-20 flex lg:flex-col gap-1.5 lg:gap-1 overflow-x-auto pb-2 lg:pb-0">
             {tabs.map(tab => {
               const count = tab.badgeKey === 'projects' ? draftProjects.length :
                             tab.badgeKey === 'tech' ? draftTech.length :
@@ -1656,14 +1892,14 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                  onClick={() => handleTabChange(tab.id)}
+                  className={`shrink-0 lg:w-full flex items-center justify-between gap-2.5 px-3.5 lg:px-4 py-2.5 lg:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                     activeTab === tab.id
                       ? 'bg-sky-600/20 text-sky-400 border border-sky-500/40 shadow-sm'
                       : 'text-[#94a3b8] hover:bg-[#1e293b] hover:text-white border border-transparent'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5 lg:gap-3">
                     {tab.icon}
                     <span>{tab.label}</span>
                   </div>
@@ -1679,7 +1915,7 @@ export const AdminDashboard: React.FC<{ onBack: () => void }> = ({ onBack }) => 
             })}
 
             {/* Quick Profile Summary Card */}
-            <div className="mt-6 p-4 rounded-2xl bg-[#1e293b] border border-[#334155] space-y-3">
+            <div className="hidden lg:block mt-5 p-4 rounded-2xl bg-[#1e293b] border border-[#334155] space-y-3">
               <div className="flex items-center gap-3">
                 <img
                   src={draftProfile.avatarUrl || '/avatar.svg'}

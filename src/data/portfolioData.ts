@@ -4,7 +4,7 @@ export const selectedTemplate: TemplateId = "retro";
 
 // Dinaikkan otomatis setiap kali template disimpan permanen ke kode (save-to-code).
 // Dipakai agar perangkat lain (mis. HP) ikut update tema saat deployment terbaru dimuat.
-export const templateRevision = 1798369505370;
+export const templateRevision = 1798429708401;
 
 export const profileData: ProfileData = {
   "name": "Ahmad Sobirin",
@@ -1542,7 +1542,7 @@ export const projectsData: Project[] = [
 export const experienceData: ExperienceItem[] = [
   {
     "id": "edu-widyat",
-    "period": "2023 - Sekarang",
+    "period": "2021 - 2025",
     "role": "S1 SISTEM INFORMASI",
     "organization": "UNIVERSITAS KOMPUTER INDONESIA",
     "badge": "Pendidikan Formal",
@@ -1560,6 +1560,47 @@ export const experienceData: ExperienceItem[] = [
       "Algorithms",
       "Software Engineering",
       "System Design"
+    ]
+  },
+  {
+    "id": "exp-1798426950321",
+    "period": "mei 2023 - november 2023",
+    "role": "Data Entry ",
+    "organization": "CV Diraksa Insani ",
+    "badge": "memperbarui, dan memverifikasi data  mentah ke dalam sistem digital",
+    "category": "project",
+    "description": "untuk pekerjaan memasukkan, memperbarui, dan memverifikasi data dari dokumen fisik atau mentah ke dalam sistem digital",
+    "highlights": [
+      "Inisiatif yang berhasil dijalankan",
+      "Sistem digital",
+      "digitalisasi"
+    ],
+    "tech": [
+      "php",
+      "sql",
+      "data"
+    ]
+  },
+  {
+    "id": "exp-1798425726329",
+    "period": "maret 2024 - agustus 2024",
+    "role": "UI/UX",
+    "organization": "MAXY ACADEMY",
+    "badge": "Merdeka Belajar Kampus Merdeka (MBKM)",
+    "category": "bootcamp",
+    "description": "mengikuti program mbkm pengganti kelas kuliah seperti biasa agar merasakan industri setara nyara ",
+    "highlights": [
+      "Pencapaian utama",
+      "Inisiatif yang berhasil dijalankan",
+      "UI",
+      "UX",
+      "DESIGN ANALYS",
+      "SEO"
+    ],
+    "tech": [
+      "FIGMA",
+      "elementor",
+      "wordpress"
     ]
   },
   {

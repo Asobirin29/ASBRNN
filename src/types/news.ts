@@ -2,6 +2,17 @@ export type NewsCategory = 'pengalaman' | 'cerita' | 'tips';
 
 export type NewsStatus = 'published' | 'draft';
 
+export interface NewsCarouselSlide {
+  id: string;
+  imageUrl: string;
+  caption?: string;
+}
+
+export type NewsContentBlock =
+  | { id: string; type: 'text'; markdown: string }
+  | { id: string; type: 'image'; imageUrl: string; caption?: string }
+  | { id: string; type: 'carousel'; title?: string; slides: NewsCarouselSlide[] };
+
 export interface NewsArticle {
   id: string;
   slug: string;
@@ -10,6 +21,7 @@ export interface NewsArticle {
   category: NewsCategory;
   excerpt: string;
   content: string;
+  blocks?: NewsContentBlock[];
   coverImage?: string;
   tags: string[];
   publishedAt: string; // YYYY-MM-DD
@@ -47,8 +59,49 @@ export const NEWS_CATEGORY_META: Record<
   },
 };
 
-export function calculateReadingTime(content: string): number {
-  const words = content
+export function getArticleBlocks(
+  article: Pick<NewsArticle, 'content' | 'blocks'>
+): NewsContentBlock[] {
+  if (Array.isArray(article.blocks) && article.blocks.length > 0) {
+    return article.blocks;
+  }
+  if (article.content && article.content.trim()) {
+    return [{ id: 'legacy-text', type: 'text', markdown: article.content }];
+  }
+  return [];
+}
+
+export function deriveMarkdownFromBlocks(blocks: NewsContentBlock[]): string {
+  return blocks
+    .filter((b): b is Extract<NewsContentBlock, { type: 'text' }> => b.type === 'text')
+    .map((b) => b.markdown.trim())
+    .filter(Boolean)
+    .join('\n\n');
+}
+
+export function getArticleMediaCount(
+  article: Pick<NewsArticle, 'blocks'>
+): number {
+  if (!Array.isArray(article.blocks)) return 0;
+  return article.blocks.reduce((sum, block) => {
+    if (block.type === 'image' && block.imageUrl) return sum + 1;
+    if (block.type === 'carousel') {
+      return sum + block.slides.filter((s) => Boolean(s.imageUrl)).length;
+    }
+    return sum;
+  }, 0);
+}
+
+export function calculateReadingTime(
+  input: string | Pick<NewsArticle, 'content' | 'blocks'>
+): number {
+  const rawText =
+    typeof input === 'string'
+      ? input
+      : Array.isArray(input.blocks) && input.blocks.length > 0
+        ? deriveMarkdownFromBlocks(input.blocks)
+        : input.content || '';
+  const words = rawText
     .replace(/```[\s\S]*?```/g, ' code ')
     .replace(/[#>*`_\-[\]()]/g, ' ')
     .trim()

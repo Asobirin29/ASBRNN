@@ -36,7 +36,7 @@ function playTones(
     if (!AudioCtx) return;
     sharedAudio = sharedAudio || new AudioCtx();
     const ctx = sharedAudio;
-    if (ctx.state === 'suspended') void ctx.resume();
+    if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
     let t = ctx.currentTime;
     notes.forEach(([freq, dur]) => {
       const osc = ctx.createOscillator();
@@ -88,7 +88,7 @@ export function playMechanicalKeyClick(): void {
     if (!AudioCtx) return;
     sharedAudio = sharedAudio || new AudioCtx();
     const ctx = sharedAudio;
-    if (ctx.state === 'suspended') void ctx.resume();
+    if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
 
     const now = ctx.currentTime;
     const jitter = 0.92 + Math.random() * 0.16; // subtle per-key variation

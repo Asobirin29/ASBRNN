@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { Component, useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import type { Project } from './types/portfolio';
 import { PortfolioDataProvider } from './context/PortfolioDataContext';
 import { NewsDataProvider } from './context/NewsDataContext';
@@ -24,12 +24,22 @@ const PORTFOLIO_ANCHORS = new Set([
   '#contact',
 ]);
 
+function isAdminHash(hash: string): boolean {
+  const trimmed = (hash || '').trim();
+  return (
+    trimmed === '#/admin' ||
+    trimmed === '#admin' ||
+    trimmed.startsWith('#/admin?') ||
+    trimmed.startsWith('#admin?')
+  );
+}
+
 function parseHashRoute(rawHash: string): AppRoute {
   const hash = (rawHash || '').trim();
   if (!hash || hash === '#' || hash === '#/') {
     return { view: 'launcher' };
   }
-  if (hash === '#/admin' || hash === '#admin') {
+  if (isAdminHash(hash)) {
     return { view: 'admin' };
   }
   if (hash === '#/portfolio' || hash.startsWith('#/portfolio/') || PORTFOLIO_ANCHORS.has(hash)) {
@@ -76,15 +86,76 @@ function PortfolioSite({
   );
 }
 
+interface RouteErrorBoundaryProps {
+  resetKey: string;
+  onResetToNews: () => void;
+  onResetToComputer: () => void;
+  children: ReactNode;
+}
+
+interface RouteErrorBoundaryState {
+  error: Error | null;
+}
+
+class RouteErrorBoundary extends Component<RouteErrorBoundaryProps, RouteErrorBoundaryState> {
+  state: RouteErrorBoundaryState = { error: null };
+
+  static getDerivedStateFromError(error: Error): RouteErrorBoundaryState {
+    return { error };
+  }
+
+  componentDidUpdate(prevProps: RouteErrorBoundaryProps) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="min-h-screen bg-[#0b1120] text-[#e2e8f0] flex items-center justify-center p-6">
+          <div className="max-w-lg w-full rounded-2xl border border-red-500/40 bg-[#1e293b] p-6 space-y-4 shadow-xl">
+            <h2 className="text-lg font-bold text-red-400">Terjadi Error saat Membuka Halaman</h2>
+            <p className="text-xs font-mono bg-[#0f172a] border border-[#334155] rounded-xl p-3 text-red-200 break-words">
+              {this.state.error.message || 'Unknown runtime error'}
+            </p>
+            <div className="flex flex-wrap gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  this.setState({ error: null });
+                  this.props.onResetToNews();
+                }}
+                className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold cursor-pointer"
+              >
+                Kembali ke News &amp; Notes
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  this.setState({ error: null });
+                  this.props.onResetToComputer();
+                }}
+                className="px-4 py-2 rounded-xl bg-[#334155] hover:bg-[#475569] text-white text-xs font-semibold cursor-pointer"
+              >
+                Kembali ke Komputer
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 function AppShell() {
   const { isPlaying } = useMusic();
   const [route, setRoute] = useState<AppRoute>(() => parseHashRoute(window.location.hash));
   const [skipPortfolioBoot, setSkipPortfolioBoot] = useState<boolean>(false);
   const [launcherAutoPoweredOn, setLauncherAutoPoweredOn] = useState<boolean>(false);
   const lastNonAdminHashRef = useRef<string>(
-    window.location.hash === '#/admin' || window.location.hash === '#admin'
-      ? ''
-      : window.location.hash
+    isAdminHash(window.location.hash) ? '' : window.location.hash
   );
 
   const navigateHash = useCallback((nextHash: string, options?: { fromLauncher?: boolean }) => {
@@ -94,7 +165,7 @@ function AppShell() {
       setSkipPortfolioBoot(false);
     }
 
-    if (nextHash !== '#/admin' && nextHash !== '#admin') {
+    if (!isAdminHash(nextHash)) {
       lastNonAdminHashRef.current = nextHash;
     }
 
@@ -133,8 +204,7 @@ function AppShell() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
         e.preventDefault();
-        const isAdmin = window.location.hash === '#/admin' || window.location.hash === '#admin';
-        if (isAdmin) {
+        if (isAdminHash(window.location.hash)) {
           navigateHash(lastNonAdminHashRef.current || '');
         } else {
           navigateHash('#/admin');
@@ -203,12 +273,18 @@ function AppShell() {
       )}
 
       {route.view === 'news' && (
-        <NewsJournalApp
-          activeSlug={route.slug}
-          onSelectArticle={handleSelectArticle}
-          onNavigateToComputer={goToComputer}
-          onNavigateToPortfolio={goToPortfolio}
-        />
+        <RouteErrorBoundary
+          resetKey={route.slug || 'index'}
+          onResetToNews={goToNews}
+          onResetToComputer={goToComputer}
+        >
+          <NewsJournalApp
+            activeSlug={route.slug}
+            onSelectArticle={handleSelectArticle}
+            onNavigateToComputer={goToComputer}
+            onNavigateToPortfolio={goToPortfolio}
+          />
+        </RouteErrorBoundary>
       )}
 
       <RetroMusicPlayer

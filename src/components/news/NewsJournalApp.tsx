@@ -4,14 +4,13 @@ import {
   ArrowUpRight,
   BookOpen,
   Calendar,
-  Check,
   Clock,
   Heart,
+  Images,
   Monitor,
   Moon,
   Newspaper,
   Search,
-  Share2,
   Sparkles,
   Tag,
   Volume2,
@@ -23,6 +22,7 @@ import { usePortfolioData } from '../../context/PortfolioDataContext';
 import {
   NEWS_CATEGORY_META,
   calculateReadingTime,
+  getArticleMediaCount,
   type NewsArticle,
   type NewsCategory,
 } from '../../types/news';
@@ -32,20 +32,19 @@ import {
   playDiskClick,
   setSoundMuted,
 } from '../../templates/retro/retroShared';
-import { RetroMarkdown } from './RetroMarkdown';
+import { ArticleBlocksRenderer } from './ArticleMediaBlocks';
+import { NewsShareControls } from './NewsShareControls';
 import {
   PixelArrowLeft,
   PixelArrowUpRight,
   PixelBookOpen,
   PixelCalendar,
-  PixelCheck,
   PixelClock,
   PixelClose,
   PixelHeart,
   PixelMonitor,
   PixelNewspaper,
   PixelSearch,
-  PixelShare,
   PixelSparkles,
   PixelSun,
   PixelTag,
@@ -155,6 +154,17 @@ const ArticleCover: React.FC<{
   );
 };
 
+function readNewsSlugFromHash(): string | null {
+  if (typeof window === 'undefined') return null;
+  const hash = window.location.hash || '';
+  if (!hash.startsWith('#/news/')) return null;
+  try {
+    return decodeURIComponent(hash.slice('#/news/'.length)).replace(/\/+$/, '') || null;
+  } catch {
+    return hash.slice('#/news/'.length).replace(/\/+$/, '') || null;
+  }
+}
+
 export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
   activeSlug,
   onSelectArticle,
@@ -179,21 +189,32 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
   const [muted, setMuted] = useState<boolean>(() => isSoundMuted());
   const [categoryFilter, setCategoryFilter] = useState<NewsCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
   const [readProgress, setReadProgress] = useState(0);
+  const [hashSlug, setHashSlug] = useState<string | null>(() => readNewsSlugFromHash());
+
+  useEffect(() => {
+    const syncHash = () => setHashSlug(readNewsSlugFromHash());
+    window.addEventListener('hashchange', syncHash);
+    window.addEventListener('popstate', syncHash);
+    return () => {
+      window.removeEventListener('hashchange', syncHash);
+      window.removeEventListener('popstate', syncHash);
+    };
+  }, []);
 
   const isDark = theme === 'dark';
-  const copiedShare = activeSlug !== null && copiedSlug === activeSlug;
+
+  const resolvedSlug = activeSlug || hashSlug;
 
   const activeArticle = useMemo(() => {
-    if (!activeSlug) return null;
-    return publishedArticles.find((a) => a.slug === activeSlug) ?? null;
-  }, [activeSlug, publishedArticles]);
+    if (!resolvedSlug) return null;
+    return publishedArticles.find((a) => a.slug === resolvedSlug) ?? null;
+  }, [resolvedSlug, publishedArticles]);
 
   // Scroll to top when switching between list and article reader
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [activeSlug]);
+  }, [resolvedSlug]);
 
   // Reading progress indicator inside article view
   useEffect(() => {
@@ -245,16 +266,6 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
   const handleOpenArticle = (slug: string) => {
     playDiskClick();
     onSelectArticle(slug);
-  };
-
-  const handleCopyArticleLink = (slug: string) => {
-    const url = `${window.location.origin}${window.location.pathname}#/news/${slug}`;
-    navigator.clipboard.writeText(url);
-    playClick();
-    setCopiedSlug(slug);
-    window.setTimeout(() => {
-      setCopiedSlug((prev) => (prev === slug ? null : prev));
-    }, 2200);
   };
 
   const handleLikeClick = (id: string) => {
@@ -427,7 +438,7 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
 
       {/* ================= MAIN CONTENT AREA ================= */}
       <main className="max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-10">
-        {activeSlug ? (
+        {resolvedSlug ? (
           activeArticle ? (
             /* ================= FULL ARTICLE READER VIEW ================= */
             <div className="max-w-3xl mx-auto space-y-8">
@@ -481,7 +492,7 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
                     <span className="text-[var(--n-ink-muted)]">•</span>
                     <span className="inline-flex items-center gap-1 text-[var(--n-ink-muted)]">
                       {isDark ? <PixelClock className="w-4 h-4" /> : <Clock className="w-3.5 h-3.5" />}
-                      {activeArticle.readingTimeMinutes || calculateReadingTime(activeArticle.content)}{' '}
+                      {activeArticle.readingTimeMinutes || calculateReadingTime(activeArticle)}{' '}
                       mnt baca
                     </span>
                   </div>
@@ -516,23 +527,14 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleCopyArticleLink(activeArticle.slug)}
-                      className="mac-btn px-3 py-1.5 text-xs font-retro-mono font-bold"
-                    >
-                      {copiedShare ? (
-                        <>
-                          {isDark ? <PixelCheck className="w-4 h-4" /> : <Check className="w-3.5 h-3.5 text-emerald-500" />}
-                          <span>Link Tersalin!</span>
-                        </>
-                      ) : (
-                        <>
-                          {isDark ? <PixelShare className="w-4 h-4" /> : <Share2 className="w-3.5 h-3.5" />}
-                          <span>Salin Link</span>
-                        </>
-                      )}
-                    </button>
+                    <NewsShareControls
+                      article={activeArticle}
+                      authorName={profile.name}
+                      authorTagline={profile.tagline}
+                      authorAvatarUrl={profile.avatarUrl}
+                      isCrt={isDark}
+                      compact
+                    />
                   </div>
                 </div>
 
@@ -549,9 +551,9 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
                   </div>
                 )}
 
-                {/* Markdown Article Body */}
+                {/* Rich Article Blocks (Text + Image + Carousel) */}
                 <div className="p-5 sm:p-8 md:p-10">
-                  <RetroMarkdown content={activeArticle.content} isCrt={isDark} />
+                  <ArticleBlocksRenderer article={activeArticle} isCrt={isDark} />
 
                   {/* Tags */}
                   {activeArticle.tags.length > 0 && (
@@ -578,21 +580,21 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
                   )}
 
                   {/* Reader Appreciation & Share Footer Bar */}
-                  <div className="mt-7 p-4 bg-[var(--n-paper-alt)] border-2 border-[var(--n-border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div className="space-y-0.5">
-                      <div className="font-retro-display font-bold text-sm">
-                        Suka dengan tulisan ini?
+                  <div className="mt-7 p-4 sm:p-5 bg-[var(--n-paper-alt)] border-2 border-[var(--n-border)] space-y-4">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                      <div className="space-y-0.5">
+                        <div className="font-retro-display font-bold text-sm">
+                          Suka dengan tulisan ini?
+                        </div>
+                        <p className="text-xs text-[var(--n-ink-muted)]">
+                          Beri apresiasi atau bagikan ke Instagram Story, WhatsApp, dan Email.
+                        </p>
                       </div>
-                      <p className="text-xs text-[var(--n-ink-muted)]">
-                        Beri apresiasi atau bagikan tautannya ke teman sesama developer.
-                      </p>
-                    </div>
 
-                    <div className="flex items-center gap-2.5 shrink-0">
                       <button
                         type="button"
                         onClick={() => handleLikeClick(activeArticle.id)}
-                        className={`mac-btn px-3.5 py-2 text-xs font-retro-mono font-bold ${
+                        className={`mac-btn px-3.5 py-2 text-xs font-retro-mono font-bold shrink-0 ${
                           isArticleLiked(activeArticle.id)
                             ? isDark
                               ? '!bg-[#ffb8a1] !text-[#4a3b52] !border-[#4a3b52]'
@@ -618,24 +620,19 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
                           {getArticleLikeCount(activeArticle.id)})
                         </span>
                       </button>
+                    </div>
 
-                      <button
-                        type="button"
-                        onClick={() => handleCopyArticleLink(activeArticle.slug)}
-                        className="mac-btn px-3.5 py-2 text-xs font-retro-mono font-bold"
-                      >
-                        {copiedShare ? (
-                          <>
-                            {isDark ? <PixelCheck className="w-4 h-4" /> : <Check className="w-4 h-4 text-emerald-500" />}
-                            <span>Tersalin!</span>
-                          </>
-                        ) : (
-                          <>
-                            {isDark ? <PixelShare className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
-                            <span>Bagikan</span>
-                          </>
-                        )}
-                      </button>
+                    <div className="pt-3 border-t border-dashed border-[var(--n-border)]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <span className="font-retro-mono text-[11px] font-bold uppercase text-[var(--n-ink-muted)]">
+                        Bagikan Artikel:
+                      </span>
+                      <NewsShareControls
+                        article={activeArticle}
+                        authorName={profile.name}
+                        authorTagline={profile.tagline}
+                        authorAvatarUrl={profile.avatarUrl}
+                        isCrt={isDark}
+                      />
                     </div>
                   </div>
                 </div>
@@ -682,7 +679,7 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
                         <div className="pt-2 border-t border-dashed border-[var(--n-border)]/35 flex items-center justify-between text-[11px] font-retro-mono text-[var(--n-ink-muted)]">
                           <span>{formatDateId(rel.publishedAt)}</span>
                           <span>
-                            {rel.readingTimeMinutes || calculateReadingTime(rel.content)} mnt
+                            {rel.readingTimeMinutes || calculateReadingTime(rel)} mnt
                           </span>
                         </div>
                       </button>
@@ -727,7 +724,7 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
                   Artikel Tidak Ditemukan
                 </p>
                 <p className="text-sm text-[var(--n-ink-muted)]">
-                  Berkas dengan alamat <code className="news-inline-code">{activeSlug}</code> mungkin sudah dipindahkan atau belum dipublikasikan.
+                  Berkas dengan alamat <code className="news-inline-code">{resolvedSlug}</code> mungkin sudah dipindahkan atau belum dipublikasikan.
                 </p>
                 <button
                   type="button"
@@ -905,9 +902,15 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
                           <span className="text-[var(--n-ink-muted)]">•</span>
                           <span className="text-[var(--n-ink-muted)]">
                             {featuredArticle.readingTimeMinutes ||
-                              calculateReadingTime(featuredArticle.content)}{' '}
+                              calculateReadingTime(featuredArticle)}{' '}
                             mnt baca
                           </span>
+                          {getArticleMediaCount(featuredArticle) > 0 && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 border border-[var(--n-border)] bg-[var(--n-paper-alt)] font-bold">
+                              <Images className="w-3 h-3" />
+                              {getArticleMediaCount(featuredArticle)} Foto
+                            </span>
+                          )}
                         </div>
 
                         <h2 className="font-retro-display font-black text-2xl sm:text-3xl leading-tight tracking-tight">
@@ -976,7 +979,8 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
                     const liked = isArticleLiked(article.id);
                     const likeCount = getArticleLikeCount(article.id);
                     const readMins =
-                      article.readingTimeMinutes || calculateReadingTime(article.content);
+                      article.readingTimeMinutes || calculateReadingTime(article);
+                    const mediaCount = getArticleMediaCount(article);
 
                     return (
                       <article
@@ -1046,6 +1050,15 @@ export const NewsJournalApp: React.FC<NewsJournalAppProps> = ({
                           </div>
 
                           <div className="flex items-center gap-3 shrink-0 font-retro-mono text-xs">
+                            {mediaCount > 0 && (
+                              <span
+                                className="inline-flex items-center gap-1 text-[var(--n-ink-muted)]"
+                                title={`${mediaCount} foto di dalam artikel`}
+                              >
+                                <Images className="w-3.5 h-3.5" />
+                                {mediaCount}
+                              </span>
+                            )}
                             <span
                               className={`inline-flex items-center gap-1 ${
                                 liked
