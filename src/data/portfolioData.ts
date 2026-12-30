@@ -4,7 +4,7 @@ export const selectedTemplate: TemplateId = "retro";
 
 // Dinaikkan otomatis setiap kali template disimpan permanen ke kode (save-to-code).
 // Dipakai agar perangkat lain (mis. HP) ikut update tema saat deployment terbaru dimuat.
-export const templateRevision = 1798429708401;
+export const templateRevision = 1798645963698;
 
 export const profileData: ProfileData = {
   "name": "Ahmad Sobirin",
@@ -67,7 +67,8 @@ export const techStackData: TechItem[] = [
       "omnisync-crm",
       "rentalmobil",
       "faendita",
-      "asbrnn-portfolio"
+      "asbrnn-portfolio",
+      "temu-coffe"
     ]
   },
   {
@@ -130,7 +131,8 @@ export const techStackData: TechItem[] = [
       "silat-bbspjis",
       "siloka-bbspjis",
       "undangan-online",
-      "proyek-riezz"
+      "proyek-riezz",
+      "temu-coffe"
     ]
   },
   {
@@ -351,7 +353,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack System Architect",
     "githubUrl": "https://github.com/Asobirin29/LogisSlot",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/logisslot.png",
+    "imageUrl": "/projects/screenshots/LogisSlot/14_admin_dashboard.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -369,11 +371,24 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/logisslot.png",
-      "/projects/logisslot-dock.png",
-      "/projects/logisslot-queue.png",
-      "/projects/logisslot-ic.png",
-      "/projects/logisslot-detail.png"
+      "/projects/screenshots/LogisSlot/14_admin_dashboard.png",
+      "/projects/screenshots/LogisSlot/03_user_supplier_dashboard.png",
+      "/projects/screenshots/LogisSlot/07_user_warehouse_dashboard.png",
+      "/projects/screenshots/LogisSlot/08_user_warehouse_dock_map.png",
+      "/projects/screenshots/LogisSlot/09_user_fids_monitor.png",
+      "/projects/screenshots/LogisSlot/10_user_security_gate.png",
+      "/projects/screenshots/LogisSlot/12_admin_ic_dashboard.png",
+      "/projects/screenshots/LogisSlot/13_admin_ic_sla_reports.png",
+      "/projects/screenshots/LogisSlot/01_public_login.png",
+      "/projects/screenshots/LogisSlot/02_public_register.png",
+      "/projects/screenshots/LogisSlot/04_user_supplier_create_booking.png",
+      "/projects/screenshots/LogisSlot/05_user_supplier_my_bookings.png",
+      "/projects/screenshots/LogisSlot/06_user_supplier_history.png",
+      "/projects/screenshots/LogisSlot/15_admin_docks.png",
+      "/projects/screenshots/LogisSlot/16_admin_slots.png",
+      "/projects/screenshots/LogisSlot/17_admin_users.png",
+      "/projects/screenshots/LogisSlot/18_admin_report.png",
+      "/projects/screenshots/LogisSlot/19_admin_audit_logs.png"
     ]
   },
   {
@@ -409,7 +424,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack Lead Engineer",
     "githubUrl": "https://github.com/Asobirin29/Omnysync",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/omnisync.png",
+    "imageUrl": "/projects/screenshots/OmniSync_CRM/02_admin_chat_workspace_customer_profile.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -427,9 +442,11 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/omnisync.png",
-      "/projects/omnisync-live.png",
-      "/projects/omnisync-hero.png"
+      "/projects/screenshots/OmniSync_CRM/02_admin_chat_workspace_customer_profile.png",
+      "/projects/screenshots/OmniSync_CRM/03_admin_dashboard_inventory.png",
+      "/projects/screenshots/OmniSync_CRM/04_admin_simulation_lab.png",
+      "/projects/screenshots/OmniSync_CRM/01_admin_unified_inbox.png",
+      "/projects/screenshots/OmniSync_CRM/05_admin_quick_action_modal.png"
     ]
   },
   {
@@ -464,7 +481,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack GIS & Software Developer",
     "githubUrl": "https://github.com/Asobirin29/TerraSense-Agri",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/terrasense.png",
+    "imageUrl": "/projects/screenshots/TerraSense_Agri/05_user_farm_map_gis.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -482,11 +499,14 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/terrasense.png",
-      "/projects/terrasense-map.png",
-      "/projects/terrasense-harvest.png",
-      "/projects/terrasense-profile.png",
-      "/projects/terrasense-daftar.png"
+      "/projects/screenshots/TerraSense_Agri/05_user_farm_map_gis.png",
+      "/projects/screenshots/TerraSense_Agri/04_user_dashboard.png",
+      "/projects/screenshots/TerraSense_Agri/06_user_farm_detail.png",
+      "/projects/screenshots/TerraSense_Agri/01_public_landing.png",
+      "/projects/screenshots/TerraSense_Agri/07_user_harvest_report.png",
+      "/projects/screenshots/TerraSense_Agri/08_user_profile.png",
+      "/projects/screenshots/TerraSense_Agri/02_public_login.png",
+      "/projects/screenshots/TerraSense_Agri/03_public_register.png"
     ]
   },
   {
@@ -521,7 +541,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack HealthTech Engineer",
     "githubUrl": "https://github.com/Asobirin29/NXTG_MEDIC",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/nxtg-medic.png",
+    "imageUrl": "/projects/screenshots/NXTG_Medic/10_admin_klinik_beranda.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -539,10 +559,35 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/nxtg-medic.png",
-      "/projects/nxtg-medic-clinical.png",
-      "/projects/nxtg-medic-billing.png",
-      "/projects/nxtg-medic-pharmacy.png"
+      "/projects/screenshots/NXTG_Medic/10_admin_klinik_beranda.png",
+      "/projects/screenshots/NXTG_Medic/03_user_dokter_home.png",
+      "/projects/screenshots/NXTG_Medic/07_user_dokter_template_soap.png",
+      "/projects/screenshots/NXTG_Medic/12_admin_klinik_antrean_pendaftaran.png",
+      "/projects/screenshots/NXTG_Medic/13_admin_klinik_pasien.png",
+      "/projects/screenshots/NXTG_Medic/24_user_apoteker_kasir_antrean_resep.png",
+      "/projects/screenshots/NXTG_Medic/27_user_apoteker_master_obat.png",
+      "/projects/screenshots/NXTG_Medic/22_admin_platform_tenants.png",
+      "/projects/screenshots/NXTG_Medic/01_public_login_klinik.png",
+      "/projects/screenshots/NXTG_Medic/02_public_login_platform.png",
+      "/projects/screenshots/NXTG_Medic/05_user_dokter_beranda.png",
+      "/projects/screenshots/NXTG_Medic/08_user_dokter_pasien.png",
+      "/projects/screenshots/NXTG_Medic/09_user_dokter_laporan.png",
+      "/projects/screenshots/NXTG_Medic/14_admin_klinik_laporan.png",
+      "/projects/screenshots/NXTG_Medic/15_admin_klinik_pengguna.png",
+      "/projects/screenshots/NXTG_Medic/16_admin_klinik_poli.png",
+      "/projects/screenshots/NXTG_Medic/17_admin_klinik_tindakan_medis.png",
+      "/projects/screenshots/NXTG_Medic/18_admin_klinik_jenis_pembayaran.png",
+      "/projects/screenshots/NXTG_Medic/19_admin_klinik_tampilan.png",
+      "/projects/screenshots/NXTG_Medic/20_admin_klinik_impor_data.png",
+      "/projects/screenshots/NXTG_Medic/21_admin_klinik_audit_log.png",
+      "/projects/screenshots/NXTG_Medic/23_user_apoteker_home.png",
+      "/projects/screenshots/NXTG_Medic/25_user_apoteker_riwayat_transaksi.png",
+      "/projects/screenshots/NXTG_Medic/26_user_apoteker_pasien.png",
+      "/projects/screenshots/NXTG_Medic/28_user_apoteker_zat_aktif.png",
+      "/projects/screenshots/NXTG_Medic/29_user_kasir_pos.png",
+      "/projects/screenshots/NXTG_Medic/30_user_kasir_beranda.png",
+      "/projects/screenshots/NXTG_Medic/32_user_kasir_kasir_antrean_resep.png",
+      "/projects/screenshots/NXTG_Medic/33_user_kasir_riwayat_transaksi.png"
     ]
   },
   {
@@ -577,7 +622,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack Web Developer",
     "githubUrl": "https://github.com/Asobirin29/rentalmobil",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/rentalmobil.png",
+    "imageUrl": "/projects/screenshots/DriveEase/02_user_katalog_mobil.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -595,10 +640,16 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/rentalmobil.png",
-      "/projects/rentalmobil-detail.png",
-      "/projects/rentalmobil-avanza.jpg",
-      "/projects/rentalmobil-cooper.jpg"
+      "/projects/screenshots/DriveEase/02_user_katalog_mobil.png",
+      "/projects/screenshots/DriveEase/01_public_landing_full.png",
+      "/projects/screenshots/DriveEase/03_user_detail_mobil.png",
+      "/projects/screenshots/DriveEase/06_admin_dashboard.png",
+      "/projects/screenshots/DriveEase/07_admin_daftar_mobil.png",
+      "/projects/screenshots/DriveEase/08_admin_tambah_mobil.png",
+      "/projects/screenshots/DriveEase/04_public_cara_booking.png",
+      "/projects/screenshots/DriveEase/05_public_kontak.png",
+      "/projects/screenshots/DriveEase/09_admin_users.png",
+      "/projects/screenshots/DriveEase/10_admin_settings.png"
     ]
   },
   {
@@ -633,7 +684,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack Developer",
     "githubUrl": "https://github.com/Asobirin29/sekolah-absensi-app",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/sekolah-absensi.png",
+    "imageUrl": "/projects/screenshots/PASTI_System/07_admin_dashboard.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -651,68 +702,26 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/sekolah-absensi.png",
-      "/projects/sekolah-absensi-student.jpg",
-      "/projects/sekolah-absensi-cam1.jpg"
-    ]
-  },
-  {
-    "id": "silat-bbspjis",
-    "title": "SILAT BBSPJIS",
-    "subtitle": "Sistem Informasi Layanan IT & Helpdesk Internal Berbasis Chat",
-    "category": "fullstack",
-    "summary": "Aplikasi helpdesk dan penanganan insiden infrastruktur IT internal balai berbasis tiket dan percakapan chat real-time berbobot ringan.",
-    "description": "Dikembangkan untuk Balai Besar Standardisasi dan Pelayanan Jasa Industri Selulosa (BBSPJIS) Kementerian Perindustrian. SILAT memfasilitasi pelaporan kendala jaringan, perangkat lab, instrumen uji, dan sistem informasi internal oleh pegawai balai kepada tim teknisi IT melalui antarmuka tiket dan live chat responsif. Menyediakan status tiket transparan (Pending, Dalam Pengerjaan, Selesai), riwayat log bantuan, serta integrasi otentikasi akun internal SIL2020.",
-    "architecture": [
-      "Core backend menggunakan Fat-Free Framework (F3) PHP yang ultra-ringan dan cepat",
-      "Komunikasi chat interaktif menggunakan AJAX long-polling teroptimasi untuk beban server minimal",
-      "Database relasional MySQL dengan relasi tiket, percakapan, dan hak akses staf",
-      "Clean UI layout dua panel (daftar tiket dan chat window) menggunakan Bootstrap 5 dan Manrope typography",
-      "Sistem notifikasi toast dan sound cue saat respon teknisi masuk"
-    ],
-    "stack": [
-      "PHP",
-      "Fat-Free Framework",
-      "MySQL",
-      "Bootstrap 5",
-      "jQuery AJAX",
-      "JavaScript"
-    ],
-    "highlights": [
-      "Digunakan resmi di lingkungan balai riset standardisasi pemerintah (BBSPJIS Kemenperin)",
-      "Sistem antrean tiket responsif memangkas waktu penanganan komplain perangkat lab",
-      "Desain antarmuka chat dua panel yang ringkas dan nyaman digunakan sepanjang hari kerja"
-    ],
-    "challenges": "Membuat pengalaman obrolan yang mulus dan mendekati real-time tanpa membebani infrastruktur server internal balai yang terbatas. Diselesaikan dengan strategi smart polling interval yang dinamis.",
-    "role": "Backend & Frontend Developer",
-    "githubUrl": "https://github.com/Asobirin29/SILAT",
-    "isPrivateRepo": true,
-    "imageUrl": "/projects/silat-login.png",
-    "imageFit": "cover",
-    "featured": false,
-    "metrics": [
-      {
-        "label": "Agency",
-        "value": "BBSPJIS Kemenperin"
-      },
-      {
-        "label": "Engine",
-        "value": "Fat-Free PHP"
-      },
-      {
-        "label": "Channel",
-        "value": "Internal Helpdesk"
-      }
-    ],
-    "images": [
-      "/projects/silat-login.png",
-      "/projects/silat-chat.png",
-      "/projects/silat.png"
+      "/projects/screenshots/PASTI_System/07_admin_dashboard.png",
+      "/projects/screenshots/PASTI_System/02_user_guru_dashboard.png",
+      "/projects/screenshots/PASTI_System/03_user_guru_attendance.png",
+      "/projects/screenshots/PASTI_System/04_user_guru_payroll_docs.png",
+      "/projects/screenshots/PASTI_System/05_user_guru_credits.png",
+      "/projects/screenshots/PASTI_System/08_admin_gurus.png",
+      "/projects/screenshots/PASTI_System/10_admin_records.png",
+      "/projects/screenshots/PASTI_System/01_public_login.png",
+      "/projects/screenshots/PASTI_System/06_user_guru_my_profile.png",
+      "/projects/screenshots/PASTI_System/09_admin_admins.png",
+      "/projects/screenshots/PASTI_System/11_admin_categories.png",
+      "/projects/screenshots/PASTI_System/12_admin_classes.png",
+      "/projects/screenshots/PASTI_System/13_admin_finances.png",
+      "/projects/screenshots/PASTI_System/14_admin_control_panel.png",
+      "/projects/screenshots/PASTI_System/15_admin_my_profile.png"
     ]
   },
   {
     "id": "siloka-bbspjis",
-    "title": "SILOKA BBSPJIS",
+    "title": "SILOKA",
     "subtitle": "Sistem Informasi Logistik, Inventori & Pengadaan Barang/Jasa Balai",
     "category": "fullstack",
     "summary": "Platform otomasi alur pengadaan reagen/alat laboratorium, monitoring stok gudang pusat dan cabang, serta penerbitan dokumen audit resmi.",
@@ -741,7 +750,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack Enterprise Developer",
     "githubUrl": "https://github.com/Asobirin29/Siloka",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/siloka-auth.png",
+    "imageUrl": "/projects/screenshots/SILOKA_BBSPJIS/07_admin_owner_dashboard.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -759,68 +768,19 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/siloka-auth.png",
-      "/projects/siloka-inventori.png",
-      "/projects/siloka-login.png",
-      "/projects/siloka.png",
-      "/projects/siloka-item1.png"
-    ]
-  },
-  {
-    "id": "faendita",
-    "title": "FAENDITA.EXE",
-    "subtitle": "Retro Workstation Edition — Interactive 90s Desktop Operating System Experience",
-    "category": "fullstack",
-    "summary": "Eksplorasi antarmuka interaktif bernuansa sistem operasi Windows 90-an retro lengkap dengan window manager, taskbar klasik, audio synthesizer, dan galeri interaktif.",
-    "description": "Karya desain antarmuka kreatif yang mengemas website personal interaktif ke dalam visual Retro Desktop Operating System tahun 90-an. Memadukan estetika window frame abu-abu ber-bevel klasik, taskbar teal dengan jam digital aktif, interactive envelope dengan wax seal, modul kuis keamanan akses dengan konfeti mini, galeri kenangan carousel 3D tilt, serta pemutar media audio berbasis Web Audio API.",
-    "architecture": [
-      "Client frontend modern dibangun dengan Vite, React, dan Tailwind CSS",
-      "Window management layer interaktif yang mendukung dragging, minimize, dan z-index focus stacking",
-      "Web Audio API & HTML5 Audio untuk efek suara tombol retro dan musik latar dinamis",
-      "Animasi CRT scanline, dither pattern, dan ticker strip halus berbasis CSS custom properties",
-      "Komponen modular interaktif (Email dialog, Photo memory inspector, Secret quiz terminal)"
-    ],
-    "stack": [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Web Audio API",
-      "Framer Motion",
-      "Retro Design System"
-    ],
-    "highlights": [
-      "Detail visual luar biasa mereplikasi nostalgia sistem operasi klasik era 1998",
-      "Window manager interaktif yang responsif baik di desktop maupun layar sentuh mobile",
-      "Integrasi audio retro dan mikro-interaksi tombol raised-key yang memikat pengguna"
-    ],
-    "challenges": "Menciptakan nuansa retro 90-an autentik tanpa mengorbankan performa kecepatan render web modern di perangkat ponsel.",
-    "role": "Creative Frontend Architect",
-    "githubUrl": "https://github.com/Asobirin29/Faendita",
-    "isPrivateRepo": true,
-    "imageUrl": "/projects/faendita-live.png",
-    "imageFit": "cover",
-    "featured": false,
-    "metrics": [
-      {
-        "label": "Design Theme",
-        "value": "Retro 90s OS"
-      },
-      {
-        "label": "Audio Engine",
-        "value": "Web Audio API"
-      },
-      {
-        "label": "Interactivity",
-        "value": "Window Manager"
-      }
-    ],
-    "images": [
-      "/projects/faendita-live.png",
-      "/projects/faendita-app.png",
-      "/projects/faendita.png",
-      "/projects/faendita-photo1.jpg",
-      "/projects/faendita-photo2.jpg"
+      "/projects/screenshots/SILOKA_BBSPJIS/07_admin_owner_dashboard.png",
+      "/projects/screenshots/SILOKA_BBSPJIS/09_admin_owner_penyimpanan_gudang.png",
+      "/projects/screenshots/SILOKA_BBSPJIS/02_user_cabang_dashboard.png",
+      "/projects/screenshots/SILOKA_BBSPJIS/03_user_cabang_permintaan_bahan_baku.png",
+      "/projects/screenshots/SILOKA_BBSPJIS/11_admin_owner_pembelian_stok.png",
+      "/projects/screenshots/SILOKA_BBSPJIS/12_admin_owner_approval_permintaan.png",
+      "/projects/screenshots/SILOKA_BBSPJIS/13_admin_owner_cetak_laporan.png",
+      "/projects/screenshots/SILOKA_BBSPJIS/01_public_login.png",
+      "/projects/screenshots/SILOKA_BBSPJIS/04_user_cabang_riwayat_permintaan.png",
+      "/projects/screenshots/SILOKA_BBSPJIS/05_user_cabang_penggunaan_bahan.png",
+      "/projects/screenshots/SILOKA_BBSPJIS/06_user_cabang_penyimpanan_cabang.png",
+      "/projects/screenshots/SILOKA_BBSPJIS/08_admin_owner_manajemen_user.png",
+      "/projects/screenshots/SILOKA_BBSPJIS/10_admin_owner_penyimpanan_cabang.png"
     ]
   },
   {
@@ -854,7 +814,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack Web Engineer",
     "githubUrl": "https://github.com/Asobirin29/selport",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/selport-landing.png",
+    "imageUrl": "/projects/screenshots/SELPORT_BBSPJIS/04_user_customer_beranda.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -872,10 +832,21 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/selport-landing.png",
-      "/projects/selport-auth.png",
-      "/projects/selport-aktivasi.png",
-      "/projects/selport.png"
+      "/projects/screenshots/SELPORT_BBSPJIS/04_user_customer_beranda.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/01_public_landing.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/07_admin_dashboard.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/13_admin_mitra_dashboard.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/14_admin_keuangan_dashboard.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/15_admin_sertifikasi_dashboard.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/16_admin_kalibrasi_dashboard.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/02_public_login_register.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/05_user_pembayaran.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/06_user_kesanggupan_pembayaran.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/08_admin_customer_data.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/09_admin_kelola_pegawai.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/10_admin_tracking_history.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/11_admin_ip_blocking.png",
+      "/projects/screenshots/SELPORT_BBSPJIS/12_admin_profile_changes.png"
     ]
   },
   {
@@ -930,8 +901,7 @@ export const projectsData: Project[] = [
     "images": [
       "/projects/sipembantu-portal.png",
       "/projects/sipembantu-auth.png",
-      "/projects/sipembantu.png",
-      "/projects/sipembantu-about.png"
+      "/projects/sipembantu.png"
     ]
   },
   {
@@ -1022,7 +992,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack Web Developer",
     "githubUrl": "https://github.com/Asobirin29/NorthGym",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/northgym-home.png",
+    "imageUrl": "/projects/screenshots/NorthGym/05_admin_filament_dashboard.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -1040,10 +1010,17 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/northgym-home.png",
-      "/projects/northgym-register.png",
-      "/projects/northgym-admin.png",
-      "/projects/northgym.png"
+      "/projects/screenshots/NorthGym/05_admin_filament_dashboard.png",
+      "/projects/screenshots/NorthGym/01_public_landing.png",
+      "/projects/screenshots/NorthGym/02_public_login_member.png",
+      "/projects/screenshots/NorthGym/03_public_register.png",
+      "/projects/screenshots/NorthGym/04_public_login_admin.png",
+      "/projects/screenshots/NorthGym/09_admin_program_latihan.png",
+      "/projects/screenshots/NorthGym/08_admin_paket_membership.png",
+      "/projects/screenshots/NorthGym/06_admin_rekening_bank.png",
+      "/projects/screenshots/NorthGym/07_admin_transaksi_pembayaran.png",
+      "/projects/screenshots/NorthGym/10_admin_anggota.png",
+      "/projects/screenshots/NorthGym/11_admin_progres_anggota.png"
     ]
   },
   {
@@ -1076,7 +1053,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack Developer",
     "githubUrl": "https://github.com/Asobirin29/StockSwap",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/stockswap-home.png",
+    "imageUrl": "/projects/screenshots/StockSwap/02_user_market_trading_floor.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -1094,10 +1071,18 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/stockswap-home.png",
-      "/projects/stockswap-market.png",
-      "/projects/stockswap-admin.png",
-      "/projects/stockswap.png"
+      "/projects/screenshots/StockSwap/02_user_market_trading_floor.png",
+      "/projects/screenshots/StockSwap/06_admin_filament_dashboard.png",
+      "/projects/screenshots/StockSwap/03_user_product_detail.png",
+      "/projects/screenshots/StockSwap/08_admin_produk_3.png",
+      "/projects/screenshots/StockSwap/07_admin_kategori.png",
+      "/projects/screenshots/StockSwap/04_user_cart.png",
+      "/projects/screenshots/StockSwap/01_public_landing.png",
+      "/projects/screenshots/StockSwap/05_public_admin_login.png",
+      "/projects/screenshots/StockSwap/09_admin_transaction.png",
+      "/projects/screenshots/StockSwap/10_admin_payment.png",
+      "/projects/screenshots/StockSwap/11_admin_pengguna.png",
+      "/projects/screenshots/StockSwap/12_admin_profil.png"
     ]
   },
   {
@@ -1131,7 +1116,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack Enterprise Developer",
     "githubUrl": "https://github.com/Asobirin29/perjakin",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/perjakin-dashboard.png",
+    "imageUrl": "/projects/screenshots/PERJAKIN_BBSPJIS/05_admin_dashboard.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -1149,11 +1134,18 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/perjakin-dashboard.png",
-      "/projects/perjakin-capaian.png",
-      "/projects/perjakin-dokumen.png",
-      "/projects/perjakin-indikator.png",
-      "/projects/perjakin.png"
+      "/projects/screenshots/PERJAKIN_BBSPJIS/05_admin_dashboard.png",
+      "/projects/screenshots/PERJAKIN_BBSPJIS/08_admin_indikator_kinerja.png",
+      "/projects/screenshots/PERJAKIN_BBSPJIS/09_admin_capaian_kinerja.png",
+      "/projects/screenshots/PERJAKIN_BBSPJIS/10_admin_dokumen_perkin.png",
+      "/projects/screenshots/PERJAKIN_BBSPJIS/11_admin_rekap_capaian.png",
+      "/projects/screenshots/PERJAKIN_BBSPJIS/02_user_pic_dashboard.png",
+      "/projects/screenshots/PERJAKIN_BBSPJIS/01_public_login.png",
+      "/projects/screenshots/PERJAKIN_BBSPJIS/03_user_pic_capaian_kinerja.png",
+      "/projects/screenshots/PERJAKIN_BBSPJIS/04_user_pic_rekap_capaian.png",
+      "/projects/screenshots/PERJAKIN_BBSPJIS/06_admin_tahun_perjakin.png",
+      "/projects/screenshots/PERJAKIN_BBSPJIS/07_admin_tujuan_sasaran.png",
+      "/projects/screenshots/PERJAKIN_BBSPJIS/12_admin_kelola_user.png"
     ]
   },
   {
@@ -1187,7 +1179,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack Developer",
     "githubUrl": "https://github.com/Asobirin29/SIPENA",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/sipena-login.png",
+    "imageUrl": "/projects/screenshots/SIPENA/03_user_dashboard.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -1205,10 +1197,17 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/sipena-login.png",
-      "/projects/sipena-register.png",
-      "/projects/sipena-dashboard.png",
-      "/projects/sipena.png"
+      "/projects/screenshots/SIPENA/03_user_dashboard.png",
+      "/projects/screenshots/SIPENA/04_user_income.png",
+      "/projects/screenshots/SIPENA/05_user_expense.png",
+      "/projects/screenshots/SIPENA/06_user_wallets.png",
+      "/projects/screenshots/SIPENA/07_user_savings.png",
+      "/projects/screenshots/SIPENA/10_user_report.png",
+      "/projects/screenshots/SIPENA/01_public_login.png",
+      "/projects/screenshots/SIPENA/02_public_register.png",
+      "/projects/screenshots/SIPENA/08_user_categories.png",
+      "/projects/screenshots/SIPENA/09_user_debts.png",
+      "/projects/screenshots/SIPENA/11_user_profile.png"
     ]
   },
   {
@@ -1243,7 +1242,7 @@ export const projectsData: Project[] = [
     "role": "Frontend Creative Developer",
     "githubUrl": "https://github.com/Asobirin29/Undangan_Online",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/undangan-cover.png",
+    "imageUrl": "/projects/screenshots/Undangan_Online/01_public_landing_cover.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -1261,9 +1260,9 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/undangan-cover.png",
-      "/projects/undangan-dashboard.png",
-      "/projects/undangan-interactive.png"
+      "/projects/screenshots/Undangan_Online/01_public_landing_cover.png",
+      "/projects/screenshots/Undangan_Online/03_public_template_interaktif_cover.png",
+      "/projects/screenshots/Undangan_Online/04_public_template_interaktif_full.png"
     ]
   },
   {
@@ -1297,7 +1296,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack Web Developer",
     "githubUrl": "https://github.com/Asobirin29/proyek-riezz",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/riezz-front.png",
+    "imageUrl": "/projects/screenshots/Riezz_Kitchen/03_admin_dashboard.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -1315,64 +1314,16 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/riezz-front.png",
-      "/projects/riezz-login.png",
-      "/projects/riezz-bahan.png",
-      "/projects/riezz-produk.png"
-    ]
-  },
-  {
-    "id": "silosa-bbspjis",
-    "title": "SILOSA BBSPJIS",
-    "subtitle": "Sistem Informasi Layanan Online Selulosa Terpadu & Portal Helpdesk Internal",
-    "category": "fullstack",
-    "summary": "Pusat integrasi layanan digital dan penanganan insiden infrastruktur balai riset selulosa dengan antarmuka terpusat antar unit kerja.",
-    "description": "Aplikasi portal internal Balai Besar Standardisasi dan Pelayanan Jasa Industri Selulosa (BBSPJIS) yang menjadi gerbang utama integrasi seluruh layanan balai. Menyediakan modul pelaporan kendala jaringan/infrastruktur, permohonan fasilitas gedung dan ruang rapat, pengajuan perangkat IT laboratorium, serta sistem notifikasi penugasan tugas analis balai secara terpadu.",
-    "architecture": [
-      "Backend berbasis arsitektur modular PHP dengan koneksi database MySQL",
-      "Sistem perutean layanan terpusat untuk berbagai unit bagian di balai selulosa",
-      "Integrasi session aman dan hak akses pegawai balai",
-      "Antarmuka admin dashboard dengan indikator status penanganan layanan secara live",
-      "Pemisahan controller dan views untuk kemudahan perawatan sistem jangka panjang"
-    ],
-    "stack": [
-      "PHP",
-      "MySQL",
-      "Bootstrap 5",
-      "jQuery",
-      "Enterprise Portal"
-    ],
-    "highlights": [
-      "Menjadi poros integrasi layanan digital internal bagi seluruh pegawai balai selulosa",
-      "Penanganan insiden lab dan kantor terpantau dengan jelas status pengerjaannya",
-      "Mengurangi birokrasi memo internal konvensional menjadi tiket elektronik cepat"
-    ],
-    "challenges": "Mengintegrasikan berbagai kebutuhan unit kerja balai yang heterogen ke dalam satu antarmuka portal yang tetap simpel dan mudah digunakan.",
-    "role": "Full-Stack Enterprise Developer",
-    "githubUrl": "https://github.com/Asobirin29/SILOSA-bbspjis",
-    "isPrivateRepo": true,
-    "imageUrl": "/projects/silosa-calendar.png",
-    "imageFit": "cover",
-    "featured": false,
-    "metrics": [
-      {
-        "label": "Agency",
-        "value": "BBSPJIS Kemenperin"
-      },
-      {
-        "label": "Role",
-        "value": "Internal Gateway"
-      },
-      {
-        "label": "Infrastructure",
-        "value": "Enterprise Lab"
-      }
-    ],
-    "images": [
-      "/projects/silosa-calendar.png",
-      "/projects/silosa-login.png",
-      "/projects/silosa-admin.png",
-      "/projects/silosa.png"
+      "/projects/screenshots/Riezz_Kitchen/03_admin_dashboard.png",
+      "/projects/screenshots/Riezz_Kitchen/01_public_landing_etalase.png",
+      "/projects/screenshots/Riezz_Kitchen/04_admin_daftar_bahan.png",
+      "/projects/screenshots/Riezz_Kitchen/06_admin_daftar_produk.png",
+      "/projects/screenshots/Riezz_Kitchen/07_admin_form_produksi.png",
+      "/projects/screenshots/Riezz_Kitchen/08_admin_riwayat_transaksi.png",
+      "/projects/screenshots/Riezz_Kitchen/02_public_login.png",
+      "/projects/screenshots/Riezz_Kitchen/05_admin_tambah_bahan.png",
+      "/projects/screenshots/Riezz_Kitchen/09_admin_jual_produk.png",
+      "/projects/screenshots/Riezz_Kitchen/10_admin_beli_bahan.png"
     ]
   },
   {
@@ -1406,7 +1357,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack System Developer",
     "githubUrl": "https://github.com/Asobirin29/ALISA",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/alisa-login.png",
+    "imageUrl": "/projects/screenshots/ALISA_BBSPJIS/01_public_login.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -1424,7 +1375,7 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/alisa-login.png",
+      "/projects/screenshots/ALISA_BBSPJIS/01_public_login.png",
       "/projects/alisa-calendar.png",
       "/projects/alisa-admin.png"
     ]
@@ -1460,7 +1411,7 @@ export const projectsData: Project[] = [
     "role": "Full-Stack Financial Systems Developer",
     "githubUrl": "https://github.com/Asobirin29/Finvas",
     "isPrivateRepo": true,
-    "imageUrl": "/projects/finvas-login.png",
+    "imageUrl": "/projects/screenshots/Finvas/01_public_login.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
@@ -1478,63 +1429,67 @@ export const projectsData: Project[] = [
       }
     ],
     "images": [
-      "/projects/finvas-login.png",
+      "/projects/screenshots/Finvas/01_public_login.png",
       "/projects/finvas-calendar.png",
       "/projects/finvas-stats.png"
     ]
   },
   {
-    "id": "asbrnn-portfolio",
-    "title": "ASBRNN Engine",
-    "subtitle": "Interactive Multi-Theme Portfolio System & Live Local CMS Engine",
+    "id": "temu-coffe",
+    "title": "Temu Coffe",
+    "subtitle": "Swiss Minimalist Coffeeshop Landing Page & Local-First Admin CMS",
     "category": "fullstack",
-    "summary": "Platform portofolio web berkinerja tinggi dengan 4 tema desain interaktif (Modern, Ocean, Retro, Cyber), Admin Dashboard, dan sinkronisasi file kode lokal.",
-    "description": "Karya rekayasa sistem portofolio developer yang memadukan keindahan visual dengan arsitektur teknis kelas atas. ASBRNN menyajikan 4 paradigma antarmuka yang dapat diganti secara instan: Modern Bauhaus, Ocean Bikini Bottom dengan simulasi fisika laut, Retro 90s OS Desktop, dan Cyber Terminal berbasis CLI. Dilengkapi dengan Admin Dashboard interaktif (`/admin`) dan Vite server middleware yang memungkinkan pembaruan data langsung tersimpan secara permanen ke file TypeScript lokal.",
+    "summary": "Platform web kedai kopi bergaya editorial Swiss Minimalist dengan katalog menu dinamis, arsip cerita historis, dan Admin CMS tersembunyi berbasis PIN.",
+    "description": "Platform web terpadu untuk Temu-Coffeeshop yang menggabungkan pengalaman landing page bergaya Swiss Minimalist Archive (kontras tipografi tajam, layout grid editorial) dengan Admin CMS Workspace yang dapat diakses secara discreet melalui pintasan rahasia dan autentikasi PIN. Admin dapat mengelola katalog menu lengkap dengan multi-foto carousel dan status Available/Sold Out instan, menulis bab cerita historis kedai, serta mengatur jam operasional dan status buka/tutup secara real-time.",
     "architecture": [
-      "Frontend reaktif performa tinggi dengan React 19, TypeScript, dan Tailwind CSS v4",
-      "Custom physics canvas stages dan Lenis smooth scrolling engine",
-      "Vite server-side middleware plugin untuk sinkronisasi simpan data otomatis ke source code",
-      "State management terisolasi dengan PortfolioDataContext dan persistensi browser cerdas",
-      "Modal Case Study mendalam dengan galeri multi-foto lightbox dan pembacaan metrik teknis"
+      "Single-Page Application reaktif menggunakan React 18 dan Vite dengan desain Swiss Minimalist Archive",
+      "Katalog menu interaktif dengan filter kategori instan (Signature, Espresso, Manual Brew, Non-Coffee, Pastry)",
+      "Admin CMS Workspace tersembunyi dengan gerbang autentikasi PIN dan floating CMS bar untuk akses cepat",
+      "CRUD lengkap Katalog Menu, Cerita Historis, dan Info Operasional Kedai dengan dukungan upload multi-foto carousel",
+      "Persistensi data local-first berbasis localStorage lengkap dengan fitur ekspor CSV dan reset ke data seed default"
     ],
     "stack": [
-      "React",
-      "TypeScript",
+      "React 18",
       "Vite",
-      "Tailwind CSS v4",
-      "Framer Motion",
-      "HTML5 Canvas",
-      "Local Dev API"
+      "JavaScript",
+      "CSS3 Swiss Grid",
+      "Lucide Icons",
+      "LocalStorage CMS"
     ],
     "highlights": [
-      "4 tema desain interaktif radikal yang dapat dialihkan secara mulus dalam hitungan milidetik",
-      "Admin CMS lokal langsung menyimpan perubahan ke kode tanpa butuh database cloud eksternal",
-      "Skor performa Lighthouse tinggi dengan zero-runtime overhead dan visual memukau"
+      "Identitas visual Swiss Minimalist yang editorial, kontras tinggi, dan instan tanpa animasi berlebih",
+      "Admin CMS lengkap (Katalog Menu, Cerita Historis, Status & Info Kedai) langsung di browser tanpa backend berat",
+      "Toggle ketersediaan menu (Tersedia / Sold Out) dan status kedai (Buka / Tutup) dalam satu klik"
     ],
-    "challenges": "Mengelola 4 sistem tema desain yang sangat berbeda karakternya agar tetap berbagi satu sumber kebenaran data (single source of truth) yang konsisten.",
-    "role": "Lead Architect & UI/UX Engineer",
-    "githubUrl": "https://github.com/Asobirin29/ASBRNN",
-    "isPrivateRepo": false,
-    "imageUrl": "/projects/asbrnn-modern.png",
+    "challenges": "Merancang antarmuka publik yang sangat bersih tanpa elemen admin yang mengganggu pengunjung, namun tetap menyediakan jalur akses CMS yang cepat dan intuitif bagi pengelola kedai.",
+    "role": "Frontend & UI/UX Engineer",
+    "githubUrl": "https://github.com/Asobirin29/Temu_Coffe",
+    "isPrivateRepo": true,
+    "imageUrl": "/projects/screenshots/Temu_Coffe/02_public_hero_viewport.png",
     "imageFit": "cover",
     "featured": false,
     "metrics": [
       {
-        "label": "Themes",
-        "value": "4 Switchable Modes"
+        "label": "Design System",
+        "value": "Swiss Minimalist"
       },
       {
-        "label": "CMS Engine",
-        "value": "Live Code Sync API"
+        "label": "CMS Modules",
+        "value": "Menu, Story & Info"
       },
       {
-        "label": "Speed",
-        "value": "60 FPS Fluid"
+        "label": "Rendering",
+        "value": "React 18 + Vite"
       }
     ],
     "images": [
-      "/projects/asbrnn-modern.png",
-      "/projects/asbrnn-admin.png"
+      "/projects/screenshots/Temu_Coffe/02_public_hero_viewport.png",
+      "/projects/screenshots/Temu_Coffe/03_public_menu_catalog.png",
+      "/projects/screenshots/Temu_Coffe/05_admin_katalog_menu.png",
+      "/projects/screenshots/Temu_Coffe/06_admin_cerita_historis.png",
+      "/projects/screenshots/Temu_Coffe/07_admin_status_info_kedai.png",
+      "/projects/screenshots/Temu_Coffe/01_public_landing_full.png",
+      "/projects/screenshots/Temu_Coffe/04_public_admin_pin_modal.png"
     ]
   }
 ];

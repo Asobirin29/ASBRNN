@@ -2,7 +2,7 @@ import type { NewsArticle } from '../types/news';
 
 // Dinaikkan otomatis setiap kali artikel disimpan permanen ke kode (save-to-code).
 // Dipakai agar perangkat lain ikut sinkron dengan artikel terbaru saat deployment dimuat.
-export const newsRevision = 1798429708458;
+export const newsRevision = 1798645963735;
 
 export const newsArticlesData: NewsArticle[] = [
   {
@@ -12,7 +12,7 @@ export const newsArticlesData: NewsArticle[] = [
     "subtitle": "Hal-hal penting yang baru benar-benar terasa ketika sistem sudah dipakai pengguna nyata setiap hari.",
     "category": "pengalaman",
     "excerpt": "Membangun fitur cepat di lokal itu mudah, tapi menjaga API, database, dan klien web/mobile tetap sinkron di produksi butuh disiplin kontrak data dan observabilitas sejak hari pertama.",
-    "content": "## Kenapa Tahap Produksi Selalu Mengajarkan Lebih Banyak\n\nSaat masih di tahap prototipe, semua terasa mulus: data masih sedikit, jaringan kencang, dan hanya kita sendiri yang mengklik tombol. Begitu aplikasi masuk ke tangan pengguna nyata, skenario tak terduga mulai bermunculan—mulai dari koneksi seluler yang putus-nyambung hingga klik ganda pada form transaksi.\n\n> Arsitektur yang baik bukan yang paling rumit di diagram, melainkan yang paling mudah dipahami ulang saat kamu harus memperbaiki bug jam 11 malam.\n\n### 1. Mulai dari Kontrak Data yang Jelas\n\nKetika satu backend melayani **Web (React/Next.js)** sekaligus **Mobile (Flutter)**, hal pertama yang selalu aku rapikan adalah struktur respons API yang konsisten.\n\n```ts\nexport interface ApiResponse<T> {\n  success: boolean;\n  data?: T;\n  message?: string;\n  errorCode?: string;\n}\n```\n\nDengan pola sederhana seperti ini, baik klien TypeScript maupun Dart di Flutter tidak perlu menebak-nebak bentuk payload saat terjadi error validasi atau timeout.\n\n### 2. Jangan Tunda Penanganan State Kosong & Loading\n\nPengalaman pengguna yang terasa \"mahal\" sering datang dari detail kecil:\n\n- **Optimistic feedback** untuk aksi ringan (seperti menyalin teks atau menandai favorit)\n- **Disable tombol sementara** saat request submit berjalan agar tidak terjadi double-submit\n- **Pesan error yang membumi**, bukan kode mentah yang membuat pengguna bingung\n\n### 3. Catat Keputusan Teknis Sejak Awal\n\nSetiap kali memilih struktur database atau library baru, aku biasakan menulis catatan pendek: *masalah apa yang diselesaikan* dan *trade-off apa yang diterima*. Enam bulan kemudian, catatan ini menyelamatkan banyak waktu saat melakukan refactor.\n\n---\n\nKalau kamu sedang mengerjakan aplikasi web atau mobile pertamamu, mulailah dari alur inti yang paling krusial, uji dengan koneksi lambat, lalu iterasi pelan-pelan. Konsistensi kecil selalu menang dalam jangka panjang.",
+    "content": "```ts\n// contoh kode\nconst halo = \"retro\";\n```\n```ts\n// contoh kode\nconst halo = \"retro\";\n```\n\n```ts\n// contoh kode\nconst halo = \"retro\";\n```\n## Kenapa Tahap Produksi Selalu Mengajarkan Lebih Banyak\n\nSaat masih di tahap prototipe, semua terasa mulus: data masih sedikit, jaringan kencang, dan hanya kita sendiri yang mengklik tombol. Begitu aplikasi masuk ke tangan pengguna nyata, skenario tak terduga mulai bermunculan—mulai dari koneksi seluler yang putus-nyambung hingga klik ganda pada form transaksi.\n\n> Arsitektur yang baik bukan yang paling rumit di diagram, melainkan yang paling mudah dipahami ulang saat kamu harus memperbaiki bug jam 11 malam.\n\n### 1. Mulai dari Kontrak Data yang Jelas\n\nKetika satu backend melayani **Web (React/Next.js)** sekaligus **Mobile (Flutter)**, hal pertama yang selalu aku rapikan adalah struktur respons API yang konsisten.\n\n```ts\nexport interface ApiResponse<T> {\n  success: boolean;\n  data?: T;\n  message?: string;\n  errorCode?: string;\n}\n```\n\nDengan pola sederhana seperti ini, baik klien TypeScript maupun Dart di Flutter tidak perlu menebak-nebak bentuk payload saat terjadi error validasi atau timeout.\n\n### 2. Jangan Tunda Penanganan State Kosong & Loading\n\nPengalaman pengguna yang terasa \"mahal\" sering datang dari detail kecil:\n\n- **Optimistic feedback** untuk aksi ringan (seperti menyalin teks atau menandai favorit)\n- **Disable tombol sementara** saat request submit berjalan agar tidak terjadi double-submit\n- **Pesan error yang membumi**, bukan kode mentah yang membuat pengguna bingung\n\n### 3. Catat Keputusan Teknis Sejak Awal\n\nSetiap kali memilih struktur database atau library baru, aku biasakan menulis catatan pendek: *masalah apa yang diselesaikan* dan *trade-off apa yang diterima*. Enam bulan kemudian, catatan ini menyelamatkan banyak waktu saat melakukan refactor.\n\n---\n\nKalau kamu sedang mengerjakan aplikasi web atau mobile pertamamu, mulailah dari alur inti yang paling krusial, uji dengan koneksi lambat, lalu iterasi pelan-pelan. Konsistensi kecil selalu menang dalam jangka panjang.\n#\n\n### seperti itulah\n\ntapi ya seperti itulahh",
     "tags": [
       "Full-Stack",
       "Mobile",
@@ -20,10 +20,28 @@ export const newsArticlesData: NewsArticle[] = [
       "Produksi"
     ],
     "publishedAt": "2026-12-20",
-    "readingTimeMinutes": 4,
-    "featured": true,
+    "readingTimeMinutes": 2,
+    "featured": false,
     "status": "published",
-    "coverImage": "/uploads/1798317640538-aa2fc3639a247a039b65e801a65c286d.jpg"
+    "coverImage": "/uploads/1798317640538-aa2fc3639a247a039b65e801a65c286d.jpg",
+    "blocks": [
+      {
+        "id": "carousel-1798429827610-fa0f",
+        "type": "carousel",
+        "title": "",
+        "slides": []
+      },
+      {
+        "id": "legacy-text",
+        "type": "text",
+        "markdown": "```ts\n// contoh kode\nconst halo = \"retro\";\n```\n```ts\n// contoh kode\nconst halo = \"retro\";\n```\n\n```ts\n// contoh kode\nconst halo = \"retro\";\n```\n## Kenapa Tahap Produksi Selalu Mengajarkan Lebih Banyak\n\nSaat masih di tahap prototipe, semua terasa mulus: data masih sedikit, jaringan kencang, dan hanya kita sendiri yang mengklik tombol. Begitu aplikasi masuk ke tangan pengguna nyata, skenario tak terduga mulai bermunculan—mulai dari koneksi seluler yang putus-nyambung hingga klik ganda pada form transaksi.\n\n> Arsitektur yang baik bukan yang paling rumit di diagram, melainkan yang paling mudah dipahami ulang saat kamu harus memperbaiki bug jam 11 malam.\n\n### 1. Mulai dari Kontrak Data yang Jelas\n\nKetika satu backend melayani **Web (React/Next.js)** sekaligus **Mobile (Flutter)**, hal pertama yang selalu aku rapikan adalah struktur respons API yang konsisten.\n\n```ts\nexport interface ApiResponse<T> {\n  success: boolean;\n  data?: T;\n  message?: string;\n  errorCode?: string;\n}\n```\n\nDengan pola sederhana seperti ini, baik klien TypeScript maupun Dart di Flutter tidak perlu menebak-nebak bentuk payload saat terjadi error validasi atau timeout.\n\n### 2. Jangan Tunda Penanganan State Kosong & Loading\n\nPengalaman pengguna yang terasa \"mahal\" sering datang dari detail kecil:\n\n- **Optimistic feedback** untuk aksi ringan (seperti menyalin teks atau menandai favorit)\n- **Disable tombol sementara** saat request submit berjalan agar tidak terjadi double-submit\n- **Pesan error yang membumi**, bukan kode mentah yang membuat pengguna bingung\n\n### 3. Catat Keputusan Teknis Sejak Awal\n\nSetiap kali memilih struktur database atau library baru, aku biasakan menulis catatan pendek: *masalah apa yang diselesaikan* dan *trade-off apa yang diterima*. Enam bulan kemudian, catatan ini menyelamatkan banyak waktu saat melakukan refactor.\n\n---\n\nKalau kamu sedang mengerjakan aplikasi web atau mobile pertamamu, mulailah dari alur inti yang paling krusial, uji dengan koneksi lambat, lalu iterasi pelan-pelan. Konsistensi kecil selalu menang dalam jangka panjang.\n#\n"
+      },
+      {
+        "id": "text-1798430386541-6hgg",
+        "type": "text",
+        "markdown": "### seperti itulah\n\ntapi ya seperti itulahh "
+      }
+    ]
   },
   {
     "id": "news-typescript-react-patterns",
@@ -40,9 +58,16 @@ export const newsArticlesData: NewsArticle[] = [
       "Frontend"
     ],
     "publishedAt": "2026-12-16",
-    "readingTimeMinutes": 4,
+    "readingTimeMinutes": 2,
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "blocks": [
+      {
+        "id": "legacy-text",
+        "type": "text",
+        "markdown": "## Masalah Klasik di Komponen React yang Tumbuh Besar\n\nPernah lihat satu komponen dengan `isLoading`, `isError`, `isSuccess`, dan `data` yang semuanya berdiri sendiri sebagai boolean terpisah? Cepat atau lambat pasti muncul kondisi mustahil seperti `isLoading === true` sekaligus `isError === true`.\n\n### 1. Gunakan Discriminated Union untuk Async State\n\nAlih-alih empat boolean terpisah, satukan menjadi satu tipe state yang tegas:\n\n```ts\ntype AsyncState<T> =\n  | { status: 'idle' }\n  | { status: 'loading' }\n  | { status: 'success'; data: T }\n  | { status: 'error'; message: string };\n```\n\nTypeScript otomatis mempersempit tipe di dalam setiap cabang `switch` atau `if`, sehingga kamu tidak mungkin lupa menangani kondisi error.\n\n### 2. Pisahkan Data Fetching & Event Listener ke Custom Hook\n\nJika sebuah komponen punya lebih dari dua `useEffect` untuk urusan yang tidak langsung terkait tampilan (misalnya keyboard shortcut, clipboard, atau scroll listener), pindahkan ke file hook tersendiri.\n\n### 3. Gunakan `as const` untuk Peta Konfigurasi\n\nDaripada menulis `if / else` panjang untuk warna badge atau label kategori, simpan metadata di satu objek konfigurasi:\n\n```ts\nconst CATEGORY_LABEL = {\n  pengalaman: 'Pengalaman',\n  cerita: 'Cerita',\n  tips: 'Tips & Trik',\n} as const;\n```\n\n### 4. Hindari Prop Drilling Berlebihan untuk State Global Ringan\n\nUntuk data yang dipakai lintas halaman (seperti profil atau daftar artikel), **React Context** yang terfokus sudah sangat cukup—tidak selalu harus langsung memasang state manager berat.\n\n### 5. Jaga Komponen Tetap Jujur pada Satu Tanggung Jawab\n\nSatu komponen tampilan sebaiknya fokus pada *bagaimana data ditampilkan*, sementara logika penyimpanan, format tanggal, atau parsing string berdiri di utilitas murni agar mudah diuji.\n\n> Kode yang rapi bukan untuk pamer kepintaran, tapi hadiah untuk dirimu sendiri di masa depan."
+      }
+    ]
   },
   {
     "id": "news-why-retro-computing-aesthetics",
